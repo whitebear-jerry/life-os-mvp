@@ -918,6 +918,8 @@
     .carousel-track {
       display: flex;
       transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      /* 標在橫幅本身：Safari 不一定把外層 .link-carousel 的 pan-y 套進來（中間隔著 overflow:hidden） */
+      touch-action: pan-y;
     }
 
     .carousel-slide {
@@ -1893,41 +1895,44 @@
     // 手翻：手指與滑鼠都能拖，橫幅跟著走（2026-12-09）
     // 原本只認觸控，而且手指移動時橫幅不動，滑超過 40px 才突然跳一張，
     // 斜一點就被當成捲頁；滑鼠和觸控板完全拖不動。
-    // 改用 Pointer Events：先判斷是橫向還是直向，橫向才接手，直向照常捲頁。
+    // 先判斷是橫向還是直向，橫向才接手，直向照常捲頁。
+    // 🔴 手指一律走 touch 事件，滑鼠／觸控筆才走 pointer 事件：
+    //    iPhone Safari 只要認定手指在拖畫面就會送 pointercancel，pointer 版在 iPhone 上一拖就彈回（白熊實機回報）。
+    //    touch 事件在 Safari 不會被這樣中途取消。CSS 另在 .carousel-track 本身標 touch-action: pan-y。
     const n = dots.length;
-    let drag = null;   // { id, x, y, t, dx, on }
+    let drag = null;   // { x, y, t, dx, on, id }
 
     function setTrackX(px) {
       track.style.transform = `translateX(calc(-${currentSlide * 100}% + ${px}px))`;
     }
 
-    track.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+    function dragStart(x, y, id) {
       justSwiped = false;   // 手機滑完不會有 click，這裡要先清掉，否則下一次輕點會被吃掉
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, on: false };
+      drag = { x: x, y: y, t: performance.now(), dx: 0, on: false, id: id };
       // 先把左右兩張的圖準備好，拖的時候才不會看到空白
       loadSlideBg((currentSlide + 1) % n);
       loadSlideBg((currentSlide - 1 + n) % n);
-    });
+    }
 
-    track.addEventListener('pointermove', e => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    // 回傳 1 代表這次手勢已確定是橫向、由橫幅接手
+    function dragMove(x, y) {
+      if (!drag) return 0;
+      const dx = x - drag.x, dy = y - drag.y;
       if (!drag.on) {
-        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // 直向：讓頁面捲
-        if (Math.abs(dx) < 6) return;
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return 0; }   // 直向：讓頁面捲
+        if (Math.abs(dx) < 6) return 0;
         drag.on = true;
         stopAutoSlide();
         track.style.transition = 'none';
         track.classList.add('dragging');
-        try { track.setPointerCapture(e.pointerId); } catch (_) {}
       }
       drag.dx = dx;
       setTrackX(dx);
-    });
+      return 1;
+    }
 
-    function endDrag(e, cancelled) {
-      if (!drag || (e && e.pointerId !== drag.id)) return;
+    function dragEnd() {
+      if (!drag) return;
       const d = drag; drag = null;
       if (!d.on) return;   // 沒拖動＝輕點，交給 click 換下一張
       track.style.transition = '';
@@ -1936,14 +1941,40 @@
       const w = track.parentElement.offsetWidth || 1;
       const v = d.dx / Math.max(1, performance.now() - d.t);   // px/ms，快速一撥也算
       let next = currentSlide;
-      if (!cancelled && (Math.abs(d.dx) > w * 0.18 || Math.abs(v) > 0.45)) {
+      if (Math.abs(d.dx) > w * 0.18 || Math.abs(v) > 0.45) {
         next = d.dx < 0 ? (currentSlide + 1) % n : (currentSlide - 1 + n) % n;
       }
       showSlide(next);
       resumeIfAway();
     }
-    track.addEventListener('pointerup', e => endDrag(e, false));
-    track.addEventListener('pointercancel', e => endDrag(e, true));
+
+    // 手指（iPhone、Android）
+    track.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { drag = null; return; }
+      dragStart(e.touches[0].clientX, e.touches[0].clientY, 'touch');
+    }, { passive: true });
+    track.addEventListener('touchmove', e => {
+      if (drag && drag.id === 'touch') dragMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    // Safari 偶爾會送 touchcancel：已經拖出去的距離照樣算，不要整個彈回
+    track.addEventListener('touchend', () => { if (drag && drag.id === 'touch') dragEnd(); });
+    track.addEventListener('touchcancel', () => { if (drag && drag.id === 'touch') dragEnd(); });
+
+    // 滑鼠、觸控筆
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;   // 手指交給上面的 touch 事件
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragStart(e.clientX, e.clientY, e.pointerId);
+    });
+    track.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const wasOn = drag.on;
+      if (dragMove(e.clientX, e.clientY) && !wasOn) {
+        try { track.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+    track.addEventListener('pointerup', e => { if (drag && drag.id === e.pointerId) dragEnd(); });
+    track.addEventListener('pointercancel', e => { if (drag && drag.id === e.pointerId) dragEnd(); });
 
     // 觸控板兩指左右滑（Mac）：橫向捲動量累積到一定程度就換一張
     let wheelAcc = 0, wheelLock = 0;
