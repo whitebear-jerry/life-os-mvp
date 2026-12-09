@@ -925,8 +925,11 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      cursor: pointer;   /* 點一下換下一張。原本是 grab，但滑鼠其實拖不動，抓手是假提示 */
+      cursor: grab;   /* 2026-12-09 起滑鼠真的拖得動了（點一下也仍會換下一張） */
     }
+
+    .carousel-track.dragging,
+    .carousel-track.dragging .carousel-slide { cursor: grabbing; }
 
     /* 頂部圖片區域：完美 16:9 比例，100% 原圖無遮擋，無暗色漸層 */
     .slide-image-area {
@@ -1276,7 +1279,7 @@
     <!-- 📚 書籍故事動態橫幅 Carousel (雙區塊垂直堆疊版面設計) -->
     <section class="link-carousel" aria-label="創作理念輪播">
       <div class="carousel-track-wrapper">
-        <div class="carousel-track" id="carouselTrack" title="點一下換下一張">
+        <div class="carousel-track" id="carouselTrack" title="左右滑動或點一下換張">
           <!-- 幻燈片 #1 ｜ 人生複利 -->
           <div class="carousel-slide" aria-label="創作 #1 ｜ 人生複利">
             <div class="slide-image-area slide-book1"></div>
@@ -1887,35 +1890,75 @@
       resumeIfAway();
     });
 
-    // 觸控滑動支援 (Swipe)
-    let startX = 0;
-    let isSwiping = false;
+    // 手翻：手指與滑鼠都能拖，橫幅跟著走（2026-12-09）
+    // 原本只認觸控，而且手指移動時橫幅不動，滑超過 40px 才突然跳一張，
+    // 斜一點就被當成捲頁；滑鼠和觸控板完全拖不動。
+    // 改用 Pointer Events：先判斷是橫向還是直向，橫向才接手，直向照常捲頁。
+    const n = dots.length;
+    let drag = null;   // { id, x, y, t, dx, on }
 
-    track.addEventListener('touchstart', e => {
-      startX = e.touches[0].clientX;
-      isSwiping = true;
-      justSwiped = false;
-      stopAutoSlide();
+    function setTrackX(px) {
+      track.style.transform = `translateX(calc(-${currentSlide * 100}% + ${px}px))`;
+    }
+
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      justSwiped = false;   // 手機滑完不會有 click，這裡要先清掉，否則下一次輕點會被吃掉
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, on: false };
+      // 先把左右兩張的圖準備好，拖的時候才不會看到空白
+      loadSlideBg((currentSlide + 1) % n);
+      loadSlideBg((currentSlide - 1 + n) % n);
     });
 
-    track.addEventListener('touchmove', e => {
-      if (!isSwiping) return;
-      const diff = e.touches[0].clientX - startX;
-      if (Math.abs(diff) > 40) {
-        if (diff > 0) {
-          showSlide((currentSlide - 1 + dots.length) % dots.length);
-        } else {
-          showSlide((currentSlide + 1) % dots.length);
-        }
-        isSwiping = false;
-        justSwiped = true;
+    track.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // 直向：讓頁面捲
+        if (Math.abs(dx) < 6) return;
+        drag.on = true;
+        stopAutoSlide();
+        track.style.transition = 'none';
+        track.classList.add('dragging');
+        try { track.setPointerCapture(e.pointerId); } catch (_) {}
       }
+      drag.dx = dx;
+      setTrackX(dx);
     });
 
-    track.addEventListener('touchend', () => {
-      isSwiping = false;
-      startAutoSlide();
-    });
+    function endDrag(e, cancelled) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      const d = drag; drag = null;
+      if (!d.on) return;   // 沒拖動＝輕點，交給 click 換下一張
+      track.style.transition = '';
+      track.classList.remove('dragging');
+      justSwiped = true;   // 滑鼠拖完還是會觸發 click，不要多跳一張
+      const w = track.parentElement.offsetWidth || 1;
+      const v = d.dx / Math.max(1, performance.now() - d.t);   // px/ms，快速一撥也算
+      let next = currentSlide;
+      if (!cancelled && (Math.abs(d.dx) > w * 0.18 || Math.abs(v) > 0.45)) {
+        next = d.dx < 0 ? (currentSlide + 1) % n : (currentSlide - 1 + n) % n;
+      }
+      showSlide(next);
+      resumeIfAway();
+    }
+    track.addEventListener('pointerup', e => endDrag(e, false));
+    track.addEventListener('pointercancel', e => endDrag(e, true));
+
+    // 觸控板兩指左右滑（Mac）：橫向捲動量累積到一定程度就換一張
+    let wheelAcc = 0, wheelLock = 0;
+    track.parentElement.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // 直向捲動不管
+      const now = performance.now();
+      if (now < wheelLock) return;
+      wheelAcc += e.deltaX;
+      if (Math.abs(wheelAcc) > 50) {
+        showSlide(wheelAcc > 0 ? (currentSlide + 1) % n : (currentSlide - 1 + n) % n);
+        wheelAcc = 0;
+        wheelLock = now + 650;   // 一次手勢只換一張
+        resumeIfAway();
+      }
+    }, { passive: true });   // 不攔截捲動（§8 第 4 項：本頁不放任何阻擋預設行為的程式）
 
     // 滑鼠懸停暫停輪播
     const carouselSection = document.querySelector('.link-carousel');
