@@ -756,10 +756,10 @@
       }
 
       // 智慧診斷與書籍導購策略
-      updateDiagnosis(savingsRate, annualRate, monthsToFire / 12, wealth10y, initialCapital);
+      updateDiagnosis(savingsRate, annualRate, monthsToFire / 12, wealth10y, initialCapital, income, targetExpense);
     }
 
-    function updateDiagnosis(savingsRate, annualRate, yearsToFire, wealth10y, initialCapital) {
+    function updateDiagnosis(savingsRate, annualRate, yearsToFire, wealth10y, initialCapital, income, targetExpense) {
       if (savingsRate < 0.25) {
         // 情況 1：儲蓄率過低 -> 《降噪人生》
         diagBadgeIcon.innerText = "🔌";
@@ -772,6 +772,19 @@
         recBookDesc.textContent = '清理情緒消費與隱性雜音，幫大腦卸載、替心靈把關，建立低內耗極簡系統。';
         recBookLink.href = 'link.html#book-noise';
         recBookLink.textContent = '直達《降噪人生》解鎖心智降噪 ➔';
+      } else if (targetExpense >= income) {
+        // 情況 1b：理想退休月開銷 ≥ 現在月收入 -> 《餘裕》1.3「先定義你的夠了：把夠用線畫出來」
+        // 文案只用書裡原話（1.3：夠用線、「想要」和「需要」、沒有終點線的馬拉松）
+        diagBadgeIcon.innerText = "🍃";
+        diagTitle.textContent = '白熊演算法診斷：夠用線還沒畫出來';
+        diagLevel.textContent = '段位評估：馬拉松跑者（還沒設定終點線）';
+        diagDesc.textContent = '你設定的理想退休月開銷，已經等於或超過現在的月收入，目標本金和年數都會被推得很遠。問題不一定是存得不夠，而是還沒動手畫出屬於自己那一條清晰的「夠用線」。我們常常把「想要」和「需要」混為一談。';
+        recBookImg.src = 'https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book9.webp';
+        recBookTitle.textContent = '📖 推薦閱讀：《餘裕》心裡富足，手上有餘';
+        recBookPrice.textContent = '💎 特惠價 NT$239 (75折 · 省 $81)';
+        recBookDesc.textContent = '餘裕不是「擁有很多」，而是「夠了，還有餘」。先定義你的「夠了」，把夠用線畫出來。';
+        recBookLink.href = 'link.html#book-yuyu';
+        recBookLink.textContent = '直達《餘裕》畫出你的夠用線 ➔';
       } else if (annualRate <= 0.02) {
         // 情況 2：低收益定存 -> 《人生複利》
         diagBadgeIcon.innerText = "📈";
