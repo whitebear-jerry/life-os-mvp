@@ -1902,8 +1902,10 @@
     const n = dots.length;
     let drag = null;   // { x, y, t, dx, on, id }
 
+    // 用純像素：舊版 iPhone Safari 不一定認得 transform 裡的 calc(% + px)，認不得就整行被丟掉、橫幅不跟手
     function setTrackX(px) {
-      track.style.transform = `translateX(calc(-${currentSlide * 100}% + ${px}px))`;
+      const w = track.parentElement.offsetWidth || 1;
+      track.style.transform = `translateX(${px - currentSlide * w}px)`;
     }
 
     function dragStart(x, y, id) {
@@ -1919,8 +1921,9 @@
       if (!drag) return 0;
       const dx = x - drag.x, dy = y - drag.y;
       if (!drag.on) {
-        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return 0; }   // 直向：讓頁面捲
-        if (Math.abs(dx) < 6) return 0;
+        // 先累積到 10px 再判斷方向：iPhone 第一筆 touchmove 常帶一點下偏，太早判會把橫滑誤當成捲頁
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return 0;
+        if (Math.abs(dy) > Math.abs(dx) * 1.2) { drag = null; return 0; }   // 明顯直向：讓頁面捲
         drag.on = true;
         stopAutoSlide();
         track.style.transition = 'none';
