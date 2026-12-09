@@ -101,7 +101,7 @@
     // ── 以下一本尚未上架：不放價格、不放連結、不寫上架日期 ──
 
     { no: 9, code: "yuyu", title: "餘裕", sub: "心裡富足，手上有餘——養出面對世界的雙寬裕",
-      line: "money", lineLabel: "財務線 ②", words: 116977, minutes: 10,
+      line: "money", lineLabel: "財務線 ②", words: 116977, minutes: 10, quiz: true,
       cover: "https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book9.webp", status: "published",
       price: 320, sale: 239, discount: "75折 (省 $81)",
       links: {
@@ -788,7 +788,7 @@ const QUIZ = [
   ] },
 ];
 
-// 即將上架的三冊：結果頁另外推薦一本已上架、可以先讀的書
+// 即將上架的書：結果頁另外推薦一本已上架、可以先讀的書（只對 status: "coming" 生效；8、9 已上架，現在只有 10 會用到）
 const QUIZ_COMPANION = {
   8: { no: 2, why: "《人生遊戲》6.1 的攝影機思維，教你先分清楚「拍到的事實」和「自己的詮釋」，正好是判斷的第一步。" },
   9: { no: 4, why: "它是同一條財務線的第一本：先把錢顧好，再學什麼叫夠了。" },
