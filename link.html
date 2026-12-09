@@ -1952,16 +1952,20 @@
     }
 
     // 手指（iPhone、Android）
-    track.addEventListener('touchstart', e => {
+    // 🔴 監聽掛在 document、不要掛在 track：白熊 iPhone Safari 實機三組對照（2026-12-09）——
+    //    只有 track 自己聽 → 點得到、滑不動；頁面另有整頁層級的觸控監聽（Clarity 錄製、診斷頁）→ 滑得動。
+    //    所以由 document 聽、只處理「從橫幅開始」的手勢，不靠 Clarity 有沒有載入。Chromium 測不出這個差別。
+    document.addEventListener('touchstart', e => {
+      if (!(e.target && e.target.closest && e.target.closest('#carouselTrack'))) return;
       if (e.touches.length !== 1) { drag = null; return; }
       dragStart(e.touches[0].clientX, e.touches[0].clientY, 'touch');
     }, { passive: true });
-    track.addEventListener('touchmove', e => {
-      if (drag && drag.id === 'touch') dragMove(e.touches[0].clientX, e.touches[0].clientY);
+    document.addEventListener('touchmove', e => {
+      if (drag && drag.id === 'touch' && e.touches[0]) dragMove(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
     // Safari 偶爾會送 touchcancel：已經拖出去的距離照樣算，不要整個彈回
-    track.addEventListener('touchend', () => { if (drag && drag.id === 'touch') dragEnd(); });
-    track.addEventListener('touchcancel', () => { if (drag && drag.id === 'touch') dragEnd(); });
+    document.addEventListener('touchend', () => { if (drag && drag.id === 'touch') dragEnd(); }, { passive: true });
+    document.addEventListener('touchcancel', () => { if (drag && drag.id === 'touch') dragEnd(); }, { passive: true });
 
     // 滑鼠、觸控筆
     track.addEventListener('pointerdown', e => {
