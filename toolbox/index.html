@@ -16,9 +16,10 @@
 <link rel="canonical" href="https://whitebear-jerry.github.io/life-os-mvp/toolbox/">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&amp;display=swap&amp;text=%E4%B8%8A%E4%B8%8B%E4%BD%A0%E4%BE%86%E5%81%9A%E5%85%B7%E5%8D%A1%E5%93%AA%E5%9C%96%E5%9C%A8%E5%9C%B0%E5%AD%B8%E5%AE%9A%E5%B7%A5%E6%80%9D%E6%83%85%E6%85%A3%E6%8E%A5%E6%95%88%E6%99%82%E6%9B%B8%E6%B1%BA%E7%89%87%E7%8E%87%E7%8F%BE%E7%9B%B2%E7%9C%8B%E7%A9%BF%E7%AE%B1%E7%B7%92%E7%BF%92%E8%80%83%E8%AE%80%E9%96%93%E9%BB%9E%EF%BC%9F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&amp;display=swap&amp;text=%E4%B8%8A%E4%B8%8B%E4%BD%A0%E4%BE%86%E5%81%9A%E5%85%B7%E5%8D%A1%E5%93%AA%E5%9C%96%E5%9C%A8%E5%9C%B0%E5%AD%B8%E5%AE%8C%E5%AE%9A%E5%AF%AB%E5%B7%A5%E5%BE%97%E6%80%9D%E6%83%85%E6%85%A3%E6%8E%A5%E6%95%88%E6%95%B4%E6%99%82%E6%9B%B4%E6%9B%B8%E6%B1%BA%E7%89%87%E7%8E%87%E7%8F%BE%E7%9B%B2%E7%9C%8B%E7%A9%BF%E7%AE%B1%E7%B7%92%E7%BF%92%E8%80%83%E8%A3%A1%E8%AE%80%E9%96%93%E9%BB%9E%EF%BC%9F">
 <script>
 /* 瀏覽統計：只有放上正式網址才會啟動；自己看的時候網址加 ?noclarity=1 就不會算進去 */
 (function(){if(location.hostname!=='whitebear-jerry.github.io')return;
@@ -142,7 +143,13 @@ details[open]+.cards{display:none}
 
 .end{display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center;margin-top:44px;padding:24px;border-radius:14px;background:var(--ink);color:#eadfcb}
 .end b{font-size:19px;color:#fff}
-.more{margin-top:20px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shelf a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 14px;height:100%;padding:14px;border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
+.shelf a:hover b{text-decoration:underline;text-underline-offset:4px}
+.shelf img{width:72px;height:108px;object-fit:cover;border-radius:4px;background:#e6d9bd}
+.shelf b{display:block;font-size:18px;color:var(--c)}
+.shelf span{display:block;font-size:15px;line-height:1.6;color:var(--soft)}
+.more{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
 .more a{font-weight:700;text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center}
 footer.wrap{margin-top:24px;padding-top:18px;padding-bottom:40px;color:var(--soft);font-size:15px}
 
@@ -176,6 +183,8 @@ footer.wrap{margin-top:24px;padding-top:18px;padding-bottom:40px;color:var(--sof
   .side{margin-top:2px}
   .plan a{grid-template-columns:94px minmax(0,1fr);gap:0 12px;padding:12px 0}
   .plan .kind{grid-column:2}
+  .shelf{grid-template-columns:1fr;gap:10px}
+  .more{display:grid}
   .end{grid-template-columns:1fr;padding:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -272,8 +281,18 @@ footer.wrap{margin-top:24px;padding-top:18px;padding-bottom:40px;color:var(--sof
   <button type="button" class="fold" hidden></button>
 </section>
 
+<section aria-labelledby="s3">
+  <h2 id="s3">書裡寫得更完整</h2>
+  <p class="lead">影片講一個重點。想照著做，可以翻這幾本。</p>
+  <ul class="shelf">
+    <li style="--c:#9c4682"><a href="../link.html?utm_source=yt-toolbox-map#book-mingbian" data-track="toolbox-shelf-mingbian"><img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book8.webp" onerror="this.onerror=null;this.src='../assets/book8.webp'" alt="" width="72" height="108" loading="lazy" decoding="async"><div><b>《明辨》</b><span>二八法則、沉沒成本、緊急重要矩陣等 14 個工具</span></div></a></li>
+    <li style="--c:#a04f55"><a href="../link.html?utm_source=yt-toolbox-map#book-game" data-track="toolbox-shelf-game"><img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book2.webp" onerror="this.onerror=null;this.src='../assets/book2.webp'" alt="" width="72" height="108" loading="lazy" decoding="async"><div><b>《人生遊戲》</b><span>檢索練習、第一性原理</span></div></a></li>
+    <li style="--c:#946026"><a href="../link.html?utm_source=yt-toolbox-map#book-xinfu" data-track="toolbox-shelf-xinfu"><img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book4.webp" onerror="this.onerror=null;this.src='../assets/book4.webp'" alt="" width="72" height="108" loading="lazy" decoding="async"><div><b>《心富》</b><span>峰終定律</span></div></a></li>
+  </ul>
+  <p class="more"><a href="../link.html?utm_source=yt-toolbox-map" data-track="toolbox-bookstore">看白熊全部的書</a><a href="../reading-map.html" data-track="toolbox-readingmap">不知道從哪本開始？看閱讀地圖</a></p>
+</section>
+
 <aside class="end"><p><b>新的工具會一支一支放進來。</b><br>訂閱頻道，新片比較不會錯過。</p><a class="btn subs" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC14e21r4cRKFeTpeWeC_fxQ?sub_confirmation=1" data-track="toolbox-subscribe-end">訂閱頻道</a></aside>
-<p class="more">想讀得更完整？<a href="../reading-map.html" data-track="toolbox-readingmap">看白熊的書，從哪一本開始</a></p>
 </main>
 
 <footer class="wrap">看過的紀錄只存在你這台裝置。<br>富足人生演算法｜白熊 著</footer>
@@ -346,6 +365,9 @@ footer.wrap{margin-top:24px;padding-top:18px;padding-bottom:40px;color:var(--sof
     if(k){mark(k,true); track('toolbox-video-'+k)}
     if(a.getAttribute('href')===location.hash)show(location.hash);
   });
+  /* 從哪個平台來的，帶到賣書頁去：threads → threads-toolbox-map */
+  try{var u=new URLSearchParams(location.search).get('utm_source')||sessionStorage.getItem('lifeos_utm')||''; u=u.replace(/-toolbox-map$/,'');
+    if(/^[\w-]{1,30}$/.test(u)&&u!=='yt')$('a[href*="utm_source=yt-toolbox-map"]').forEach(function(a){a.href=a.getAttribute('href').replace('yt-toolbox-map',u+'-toolbox-map')})}catch(e){}
   draw(); show(location.hash);
 })();
 </script>
