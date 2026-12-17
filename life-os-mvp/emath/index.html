@@ -46,11 +46,13 @@ header p{color:#d3e3f3;font-size:17px;max-width:30em}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--helmet)}
 .btn.main{background:var(--helmet);color:#182b43}
 .btn.sub{color:#fff;border-color:rgba(211,227,243,.55)}
+.btn.subs{background:#c4302b;border-color:#c4302b;color:#fff;gap:10px}
+.btn.subs::before{content:"";border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
 .btn:hover{filter:brightness(1.08)}
 
 section{padding:44px 0 4px}
 h2{font-size:26px;line-height:1.35;font-weight:800}
-.lead{color:var(--soft);margin:6px 0 18px;max-width:38em}
+.lead{color:var(--soft);margin:6px 0 18px;max-width:38em;text-wrap:balance}
 
 /* 照題目找 */
 .stuck{border-top:2px solid var(--ink)}
@@ -62,15 +64,28 @@ h2{font-size:26px;line-height:1.35;font-weight:800}
 .go[href]{color:var(--blue)}
 .go small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 
+.find{border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.find[open]{border-bottom:0}
+.find summary{grid-template-columns:1fr auto;gap:0 14px;align-items:center;padding:0 0 16px;border-radius:10px}
+.find[open] summary{padding-bottom:4px}
+.find summary::after{display:none}
+.find h2 span{display:inline-block}
+.tg,.fold{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border:2px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700;line-height:1;cursor:pointer}
+.tg::after,.fold::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.find[open] .tg::after,.fold::after{transform:translateY(3px) rotate(225deg)}
+.find[open] .tg .c,.find:not([open]) .tg .o{display:none}
+.find summary:hover .tg,.fold:hover{filter:brightness(1.12)}
+.fold{width:100%;min-height:50px;margin-top:16px}
+
 /* 單元 */
 .prog{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--soft)}
 .prog i{flex:0 0 160px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .prog b{display:block;height:100%;width:0;background:var(--green)}
 .unit{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
-summary{display:grid;grid-template-columns:auto 1fr auto 20px;gap:2px 14px;align-items:baseline;padding:16px 20px;cursor:pointer;list-style:none;border-radius:14px}
+summary{display:grid;grid-template-columns:auto 1fr auto 34px;gap:2px 14px;align-items:baseline;padding:16px 20px;cursor:pointer;list-style:none;border-radius:14px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:9px;height:9px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);align-self:center;justify-self:center;grid-column:4;grid-row:1}
-.unit[open] summary::after{transform:rotate(225deg)}
+summary::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--blue) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5l5 5 5-5'/%3E%3C/svg%3E");align-self:center;justify-self:center;grid-column:4;grid-row:1}
+.unit[open] summary::after{transform:rotate(180deg)}
 .no{color:var(--blue);font-weight:600}
 .nm{font-size:20px;font-weight:800}
 .ct{color:var(--soft)}
@@ -101,6 +116,10 @@ summary::after{content:"";width:9px;height:9px;border:solid var(--blue);border-w
 .seen input{width:20px;height:20px;accent-color:var(--green);margin:0}
 .live h4 a::after{content:"";position:absolute;inset:0}
 
+.join{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:32px;padding:22px 24px;border-radius:14px;background:var(--night);color:#d3e3f3}
+.join b{color:#fff;font-size:18px}
+.join .btn{flex:none}
+
 footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 
 @media(max-width:640px){
@@ -112,13 +131,19 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   .stuck li{grid-template-columns:1fr;padding:14px 0}
   .go{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;text-align:left}
   summary{padding:14px 16px;gap:0 10px}
-  .no{grid-column:1/3;font-size:14px}.nm{grid-column:1/3;grid-row:2}.ct{grid-column:3;grid-row:2}summary::after{grid-row:2}
+  .no{grid-column:1/3;font-size:14px}.nm{grid-column:1/3;grid-row:2}.ct{grid-column:3;grid-row:2;font-size:15px}summary::after{grid-row:2}
   .line{padding:4px 16px 14px}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acts .btn{justify-content:center;padding:8px 6px}
+  .acts .subs{grid-column:1/-1}
+  .join{display:block;padding:20px}
+  .join .btn{display:flex;justify-content:center;margin-top:14px}
   .ep{gap:0 12px}
   .ep.has{grid-template-columns:36px 1fr 96px}
   .ep.has img{border-radius:6px;grid-row:1}
   .more{grid-column:2/-1;padding-top:4px}
-  h2{font-size:24px}
+  h2{font-size:clamp(21px,6vw,24px)}
+  .find h2 span{display:block}
   .prog{gap:12px}.prog i{flex-basis:92px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -129,14 +154,15 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   <div class="copy">
     <div class="head"><a class="brand" href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg">白熊工數攻略</a><h1>工程數學<br>學習地圖</h1></div>
     <div class="rest"><p>一集約 10 分鐘，只教一個新工具。<br>不知道從哪裡開始，就從 EP01 看。</p>
-    <div class="acts"><a class="btn main" href="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw">從 EP01 開始看</a><a class="btn sub" id="latest" href="https://www.youtube.com/playlist?list=PLVGKOKGDpJUw">打開播放清單</a></div></div>
+    <div class="acts"><a class="btn main" href="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw">從 EP01 開始看</a><a class="btn sub" id="latest" href="https://www.youtube.com/playlist?list=PLVGKOKGDpJUw">打開播放清單</a><a class="btn subs" href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg?sub_confirmation=1">訂閱頻道</a></div></div>
   </div>
   <img src="assets/bear.webp" width="340" height="401" alt="戴安全帽的白熊老師">
 </div></header>
 
 <main class="wrap">
 <section aria-labelledby="s1">
-  <h2 id="s1">有一題不會？照題目的樣子找</h2>
+  <details class="find" id="find" open>
+  <summary><h2 id="s1"><span>有一題不會？</span><span>照題目的樣子找</span></h2><span class="tg" aria-hidden="true"><span class="o">收起</span><span class="c">展開</span></span></summary>
   <p class="lead">先看題目長得像哪一種，再點對應的那一集。</p>
   <ul class="stuck"><li data-at="2026-12-14T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ = −4<i>x</i><i>y</i><sup>2</sup></span></span><span class="why">x 和 y 可以分到等號兩邊</span><a class="go">EP01 分離變數<small class="when"></small></a></li>
 <li data-at="2026-12-17T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=YdPYEoEjXIM&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ = <i>y</i>/(<i>x</i> + <i>y</i>)</span></span><span class="why">x 和 y 黏在一起分不開，但每一項次數都一樣</span><a class="go">EP02 齊次型與變數代換<small class="when"></small></a></li>
@@ -144,6 +170,8 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
 <li data-at="2026-12-23T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=6r0LpAWs_o8&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)</span></span><span class="why">右邊只有 x</span><a class="go">EP04 一階線性與積分因子<small class="when"></small></a></li>
 <li data-at="2026-12-27T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=ofBJE5aSUA0&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)<i>y</i><sup><i>n</i></sup></span></span><span class="why">右邊還多了一個 y 的次方</span><a class="go">EP05 白努利方程<small class="when"></small></a></li>
 <li><span class="q">五種方法都學過</span><span class="why">看到題目，不知道該用哪一種</span><a class="go">EP06 一階總地圖<small class="when"></small></a></li></ul>
+  <button type="button" class="fold">收起來</button>
+  </details>
 </section>
 
 <section aria-labelledby="s2">
@@ -225,6 +253,8 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
 <li class="ep"><span class="dot">73</span><div class="txt"><h4>留數</h4></div></li>
 <li class="ep"><span class="dot">74</span><div class="txt"><h4>用留數算實積分</h4></div></li></ol></details>
 </section>
+
+<aside class="join"><p><b>這頁會一集一集補上。</b><br>訂閱頻道，新的一集才不會錯過。</p><a class="btn subs" href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg?sub_confirmation=1">訂閱頻道</a></aside>
 </main>
 
 <footer class="wrap">規劃 10 個單元、74 集，集數會跟著製作調整。「看完了」只記在你這台裝置。<br><a href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg">到 YouTube 頻道</a></footer>
@@ -256,6 +286,20 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   document.querySelectorAll('.unit').forEach(function(u){var k=u.querySelectorAll('.live').length,c=u.querySelector('.ct'); if(k)c.textContent='已上架 '+k+'／'+c.dataset.n+' 集'});
   if(live.length>1){var x=live[live.length-1], b=document.getElementById('latest'); b.href=x.dataset.url; b.textContent='看最新一集 EP'+('0'+x.dataset.ep).slice(-2)}
   draw();
+  /* 開闔：自己關過、打開過的，下次還是那樣 */
+  var FK='emath_fold', fold={};
+  try{fold=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
+  function keep(d,v){fold[d.id]=v?1:0; try{localStorage.setItem(FK,JSON.stringify(fold))}catch(e){}}
+  document.querySelectorAll('details').forEach(function(d){
+    if(d.id in fold)d.open=!!fold[d.id];
+    d.querySelector('summary').addEventListener('click',function(){keep(d,!d.open)});
+  });
+  var find=document.getElementById('find');
+  find.querySelector('.fold').addEventListener('click',function(){
+    find.open=false; keep(find,false);
+    if(find.getBoundingClientRect().top<0)find.scrollIntoView({block:'start',behavior:'instant'});
+    find.querySelector('summary').focus({preventScroll:true});
+  });
 })();
 </script>
 </body>
