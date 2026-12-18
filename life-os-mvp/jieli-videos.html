@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 讀者專屬頁：不放進網站選單，也不讓搜尋引擎收錄。影片在 YouTube 設為「不公開」 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>《借力》讀者專屬影片｜白熊人生攻略</title>
+  <meta name="description" content="《借力》讀者專屬：40 支原理動畫，一節一支，講書中工具背後的研究。">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+
+  <!-- 📊 Microsoft Clarity（含作者本人 noclarity 裝置排除開關） -->
+  <script type="text/javascript">
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('noclarity') === '1') localStorage.setItem('lifeos_noclarity', '1');
+      if (p.get('noclarity') === '0') localStorage.removeItem('lifeos_noclarity');
+      if (localStorage.getItem('lifeos_noclarity') === '1') return;  // 作者本人，不載入
+    } catch (e) {}
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xvw80kojx4");
+  })();
+  </script>
+
+  <style>
+  /* 版面與工數學習地圖（emath/）同一套；底色維持全站奶茶色，頁首用每本書自己的顏色 */
+  :root{--paper:#f6f0e4;--card:#fdfaf4;--ink:#443527;--soft:#6f604e;--rule:#d9cbad;--gold:#f0c46b;--green:#0a7050;--c:#4a5f93;--band:#222c44;
+    --serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  h1,h2,h3,p,ol,ul{margin:0;padding:0}
+  ol,ul{list-style:none}
+  a{color:var(--c)}
+  img{display:block}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  .top{color:#fff;background-color:var(--band);background-image:linear-gradient(rgba(255,240,210,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,240,210,.075) 1px,transparent 1px);background-size:32px 32px}
+  .top :focus-visible{outline-color:var(--gold)}
+  .top .wrap{display:grid;grid-template-columns:1fr 176px;gap:28px;align-items:center;padding-top:40px;padding-bottom:40px}
+  .top img{width:176px;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 14px 30px -10px rgba(0,0,0,.55)}
+  .brand{color:var(--gold);font-weight:600}
+  .brand a{color:inherit;text-decoration:none}
+  .brand a:hover{text-decoration:underline}
+  h1{font-family:var(--serif);font-size:clamp(30px,6vw,46px);line-height:1.25;margin:6px 0 12px;font-weight:900}
+  .top .rest p{color:#f3e6d6;font-size:17px;max-width:30em}
+  .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--gold)}
+  .btn.main{background:var(--gold);color:#3a2a1a}
+  .btn.ghost{color:#fff;border-color:rgba(255,240,220,.55)}
+  .btn:hover{filter:brightness(1.08)}
+
+  .notice{margin-top:24px;padding:14px 18px;border:1px dashed var(--rule);border-radius:12px;background:var(--card);font-size:15px;display:grid;gap:4px}
+
+  section{padding:40px 0 4px}
+  h2{font-family:var(--serif);font-size:26px;line-height:1.35;font-weight:900}
+  .sub{color:var(--soft);margin:6px 0 18px}
+
+  .find{margin:0 20px 8px;border-top:2px solid var(--ink)}
+  .find li:last-child{border-bottom:0}
+  #find h2{grid-column:1/4;font-size:22px}
+  #find[open] .off,#find:not([open]) .on{display:none}
+  .find li{position:relative;display:grid;grid-template-columns:240px 1fr auto;gap:4px 20px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--rule)}
+  .find .q{font-size:18px;font-weight:700}
+  .find .why{color:var(--soft);text-wrap:balance}
+  .go{font-weight:700;text-align:right}
+  .go::after{content:"";position:absolute;inset:0}
+
+  .prog{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--soft)}
+  .prog[hidden]{display:none}
+  .prog i{flex:0 0 160px;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+  .prog b{display:block;height:100%;width:0;background:var(--green)}
+
+  .unit{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-bottom:12px}
+  summary{display:grid;grid-template-columns:auto 1fr auto 20px;gap:2px 14px;align-items:baseline;padding:16px 20px;cursor:pointer;list-style:none;border-radius:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:9px;height:9px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);align-self:center;justify-self:center;grid-column:4;grid-row:1}
+  details[open]>summary::after{transform:rotate(225deg)}
+  .no{color:var(--c);font-weight:600}
+  .no:empty{display:none}
+  .no:empty+.nm{grid-column:1/3}
+  .nm{font-family:var(--serif);font-size:20px;font-weight:900}
+  .ct{color:var(--soft);font-size:15px}
+  .need{grid-column:1/-1;color:var(--soft);font-size:15px}
+
+  /* 收起來時也看得到每一支的號碼；看過的變綠。展開後由清單接手 */
+  .nums{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}
+  details[open]+.nums{display:none}
+  .nums a{display:grid;place-items:center;min-width:48px;height:44px;border:1px solid var(--rule);border-radius:22px;background:var(--paper);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;text-decoration:none}
+  .nums a:hover{border-color:var(--c)}
+  .nums a.done{background:var(--green);border-color:var(--green);color:#fff}
+
+  .line{padding:2px 20px 16px}
+  .line .nums{padding:4px 0 14px}
+  .ep{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 184px;grid-template-rows:auto 1fr;gap:0 16px;padding:14px 0;scroll-margin-top:12px}
+  .ep::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--rule)}
+  .ep:first-child::before,li:not(.ep)+.ep::before{top:24px}
+  .ep:last-child::before{bottom:calc(100% - 24px)}
+  .dot{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+  .done .dot{background:var(--green)}
+  .txt{padding-top:4px;min-width:0}
+  .ep h3{font-size:17px;line-height:1.55;font-weight:700}
+  .ep h3 a{color:var(--c);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+  .ep h3 a:hover{text-decoration-color:currentColor}
+  .ep h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:10px}
+  .ep h3 a:focus-visible{outline:0}
+  .ep h3 a:focus-visible::after{outline:3px solid var(--c);outline-offset:-2px}
+  .last{display:none;margin-top:2px;color:var(--green);font-weight:700;font-size:15px}
+  .is-last .last{display:block}
+  .txt p{color:var(--soft);font-size:15px}
+  .player{grid-column:3;grid-row:1/span 2;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#2b231b;align-self:start}
+  .player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+  .play{display:none;position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(40,28,18,.82);place-items:center}
+  .play::before,.dur::before{content:"";border-style:solid;border-color:transparent transparent transparent #fff}
+  .play::before{border-width:12px 0 12px 20px;margin-left:5px}
+  .dur{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:5px;padding:0 7px;border-radius:4px;background:rgba(40,28,18,.88);color:#fff;font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums}
+  .dur::before{border-width:4.5px 0 4.5px 7px}
+  .ep:hover .dur,.ep:hover .play{background:var(--c)}
+  .more{display:none}
+  .seen{grid-column:2;justify-self:start;position:relative;z-index:1;font-size:15px;display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+  .seen[hidden]{display:none}
+  .seen input{width:20px;height:20px;accent-color:var(--green);margin:0}
+
+  /* 從書裡連進來、或點過的那一支：展開成大畫面 */
+  .ep.open{grid-template-rows:none}
+  .open .txt{grid-column:2/-1}
+  .open .player{grid-column:2/-1;grid-row:2;margin-top:10px;width:100%}
+  .open .play{display:grid}
+  .open .dur{font-size:14px}
+  .open .dur::before{content:none}
+  .open .more{display:grid;gap:10px;grid-column:2/-1;padding-top:12px;font-size:15px}
+  .open .seen{grid-column:2/-1}
+  .more .sec{color:var(--soft)}
+  .more .sec b{color:var(--c);margin-right:6px}
+  .try b{display:block;color:var(--c)}
+  .try span{color:var(--soft)}
+
+  .channel{margin-top:40px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px 20px;display:grid;gap:10px;justify-items:start}
+  .channel h2{font-size:22px}
+  .channel p{color:var(--soft);max-width:38em}
+  .channel div{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+  .channel .yt{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;background:#c4302b;color:#fff;font-weight:700;text-decoration:none}
+  .channel .yt:hover{background:#a82722}
+  .channel .tool{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+
+  footer.wrap{margin-top:36px;padding-top:20px;padding-bottom:40px;color:var(--soft);font-size:15px}
+
+  @media(max-width:640px){
+    .top .wrap{grid-template-columns:1fr 92px;gap:0 16px;padding-top:24px;padding-bottom:28px}
+    .top img{width:92px;grid-column:2;grid-row:1;align-self:start;margin-top:4px}
+    .copy{display:contents}
+    .rest{grid-column:1/-1;padding-top:14px}
+    .top .rest p{font-size:16px}
+    .btn{padding:8px 16px}
+    .find{margin:0 16px 4px}
+    .find li{grid-template-columns:1fr;padding:14px 0}
+    .go{text-align:left}
+    h2{font-size:24px}
+    .prog{gap:12px}.prog i{flex-basis:92px}
+    summary{padding:14px 16px;gap:0 10px}
+    #find summary::after{grid-row:1}
+    .no{grid-column:1/3;font-size:14px}.nm{grid-column:1/3;grid-row:2}.ct{grid-column:3;grid-row:2}summary::after{grid-row:2}
+    .line{padding:2px 16px 12px}
+    .nums{padding:0 16px 16px}
+    .ep{grid-template-columns:36px minmax(0,1fr) 112px;gap:0 12px}
+    .dur{right:4px;bottom:4px;font-size:12px;padding:0 5px}
+    .open .player,.open .more,.open .seen{grid-column:1/-1}
+    .open .player{z-index:0}
+    .open::before{bottom:calc(100% - 50px)}
+    .channel{padding:18px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="copy">
+    <div class="head"><p class="brand"><a href="link.html">← 白熊人生攻略</a></p><h1>借力<br>讀者專屬影片</h1></div>
+    <div class="rest"><p>一節一支，共 40 支，每支約一分鐘。<br>書裡教你怎麼做，影片講為什麼有效。</p>
+      <div class="acts"><a class="btn main" id="next" href="#v01" data-track="jieli-next">從第 1 支開始看</a><a class="btn ghost" id="playall" data-track="jieli-playall" target="_blank" rel="noopener" hidden>在 YouTube 依序播放</a></div></div>
+  </div>
+  <img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book5.webp" alt="《借力》封面" width="288" height="432">
+</div></header>
+
+<main class="wrap">
+<div class="notice" role="note"><p>這一頁是給<b>《借力》讀者</b>的。影片在 YouTube 設為「不公開」，只有從書裡連進來的你看得到。</p>
+    <p>為了保障每一位買書讀者的權益，請不要轉傳這一頁或影片的連結，謝謝你。</p></div>
+<section aria-labelledby="s1">
+  <div class="unit"><details id="find" open><summary><h2 id="s1">今天遇到哪一種狀況？</h2><span class="need"><span class="on">不用照順序，先找跟你現在最像的那一句。</span><span class="off">點開有 6 句，找跟你現在最像的那一句。</span></span></summary>
+  <ul class="find"><li><span class="q">要不要換，想了好久</span><span class="why">卡住的時候，有人真的讓硬幣決定。</span><a class="go" href="#v06" data-track="jieli-find-06">06 擲硬幣實驗：不做決定，就是選了現狀</a></li><li><span class="q">一跟別人比就難過</span><span class="why">比較只會拿走快樂，不會加上去。</span><a class="go" href="#v08" data-track="jieli-find-08">08 比輸會難過，比贏不會更快樂</a></li><li><span class="q">不想去，又不好意思拒絕</span><span class="why">對方在意的，是你為什麼拒絕。</span><a class="go" href="#v20" data-track="jieli-find-20">20 拒絕邀約，對方沒你想的在意</a></li><li><span class="q">躺上床還在想明天的事</span><span class="why">待辦寫得越具體，睡著得越快。</span><a class="go" href="#v23" data-track="jieli-find-23">23 睡前寫下待辦，睡得比較快</a></li><li><span class="q">一空下來就想滑手機</span><span class="why">大腦不習慣沒有東西進來的空白。</span><a class="go" href="#v33" data-track="jieli-find-33">33 寧可電自己，也不想獨處</a></li><li><span class="q">又拖延了，很氣自己</span><span class="why">原諒不是放過自己，是讓自己願意回頭。</span><a class="go" href="#v36" data-track="jieli-find-36">36 原諒自己的拖延，下次比較不拖</a></li></ul></details></div>
+</section>
+<script>
+/* 手機一進來先收起來，少滑一大段；電腦打開。讀者自己點過，就照上次的 */
+(function () {
+  var d = document.getElementById('find'), k = 'reader_find_jieli', v = null;
+  try { v = localStorage.getItem(k); } catch (e) {}
+  d.open = v ? v === '1' : !matchMedia('(max-width:640px)').matches;
+  d.querySelector('summary').addEventListener('click', function () { try { localStorage.setItem(k, d.open ? '0' : '1'); } catch (e) {} });
+})();
+</script>
+<section aria-labelledby="s2">
+  <h2 id="s2">照書的順序看</h2>
+  <p class="sub">點影片會開 YouTube，看過的號碼會變綠。</p>
+  <div class="prog" id="prog" hidden><i><b></b></i><span></span></div>
+  <div id="list"></div>
+</section>
+
+<div class="channel">
+  <h2>喜歡這種講原理的影片嗎？</h2>
+  <p>我在 YouTube 還有一個公開系列《白熊的思考工具箱》，一集講一個工具。這個系列誰都可以看，歡迎分享給朋友。</p>
+  <div><a class="yt" href="https://www.youtube.com/@%E7%99%BD%E7%86%8A%E4%BA%BA%E7%94%9F%E6%94%BB%E7%95%A5?sub_confirmation=1" target="_blank" rel="noopener" data-track="jieli-subscribe">訂閱白熊人生攻略</a><a class="tool" href="https://www.youtube.com/playlist?list=PLATxRuB28QdU" target="_blank" rel="noopener" data-track="jieli-toolbox">看《白熊的思考工具箱》→</a></div>
+</div>
+</main>
+
+<footer class="wrap">看過的紀錄只存在你這台裝置。<br>富足人生演算法｜白熊 著</footer>
+
+<script>
+/* 影片清單：影片資料由各書「讀者專屬頁/產生讀者專屬頁.py」填入；版面改「讀者專屬頁_共用版型」，不要手改這個檔 */
+const VIDEOS = [{"n": "01", "id": "PYTJ3_oKNBo", "dur": "1:00", "topic": "景氣差時畢業，收入要十年才追平", "sec": "1.1 什麼是順勢", "part": "第 1 章　認清趨勢：順勢而為的起點", "chapter": "1.1 什麼是順勢：站上浪潮，不用力也被推著跑", "try": "看清 → 清空 → 順應", "tryRef": "1.1【解方】"}, {"n": "02", "id": "F2trSSqtDUc", "dur": "1:00", "topic": "性格跟工作合得來，收入比較高", "sec": "1.2 知己知彼", "part": "第 1 章　認清趨勢：順勢而為的起點", "chapter": "1.2 知己知彼：先看清自己的位置與實力，再選趨勢", "try": "認牌 → 選勢 → 紮根", "tryRef": "1.2【性格多樣性與你的「戰略制高點」】"}, {"n": "03", "id": "kHamoXrPs4w", "dur": "1:04", "topic": "熱門歌曲，有一部分是跟出來的", "sec": "1.3 表象趨勢的陷阱", "part": "第 1 章　認清趨勢：順勢而為的起點", "chapter": "1.3 表象趨勢的陷阱：別把時間與金錢押錯方向", "try": "覺察 → 儲蓄 → 配置", "tryRef": "1.3【沉澱慾望的簡單系統】"}, {"n": "04", "id": "buFJBsZEVVo", "dur": "1:02", "topic": "大師記得多，是因為懂得多", "sec": "1.4 培養知識點", "part": "第 1 章　認清趨勢：順勢而為的起點", "chapter": "1.4 培養知識點：唯有學足，才不徒勞無功", "try": "空杯 → 外包 → 行動", "tryRef": "1.4【忘記偏見，善用你的「第二大腦」】"}, {"n": "05", "id": "uUZAKmU_hcc", "dur": "1:01", "topic": "最早進場的開創者，將近一半失敗", "sec": "1.5 風口與時機", "part": "第 1 章　認清趨勢：順勢而為的起點", "chapter": "1.5 風口與時機：準備好了，站上風口豬也會飛", "try": "蓄能 → 積糧 → 共振", "tryRef": "1.5【內部蓄能與外部週期的完美共振】"}, {"n": "06", "id": "37o1otM2rlo", "dur": "1:16", "topic": "擲硬幣實驗：不做決定，就是選了現狀", "sec": "2.1 內耗的真相", "part": "第 2 章　消除精神內耗：奪回決策力", "chapter": "2.1 內耗的真相：猶豫不決如何讓你錯失良機", "try": "寫下 → 設定 → 關閉", "tryRef": "2.1【今天就能放下／借力的小動作】"}, {"n": "07", "id": "p4oxIIGh4RQ", "dur": "1:08", "topic": "想證明什麼，就只問什麼", "sec": "2.2 過濾潛在念頭", "part": "第 2 章　消除精神內耗：奪回決策力", "chapter": "2.2 過濾潛在念頭：別為負面想法找證據", "try": "左欄 → 右欄 → 劃掉", "tryRef": "2.2【今天就能放下／借力的小動作】"}, {"n": "08", "id": "8fOJ4T7Sxq4", "dur": "1:03", "topic": "比輸會難過，比贏不會更快樂", "sec": "2.3 遠離慾望與攀比", "part": "第 2 章　消除精神內耗：奪回決策力", "chapter": "2.3 遠離慾望與攀比：看穿這是一種反向趨勢", "try": "認清 → 內錨 → 累積", "tryRef": "2.3【心智框架】"}, {"n": "09", "id": "89ezVfGfF30", "dur": "0:59", "topic": "先想反方理由，就不被數字牽著走", "sec": "2.4 逆向思維", "part": "第 2 章　消除精神內耗：奪回決策力", "chapter": "2.4 逆向思維：多問「如何失敗」再反著做", "try": "列清單 → 設紅線 → 輕裝", "tryRef": "2.4【心智框架】"}, {"n": "10", "id": "cMexYnkbvzs", "dur": "1:02", "topic": "越想壓下的痛，退得越慢", "sec": "2.5 臣服與不排斥", "part": "第 2 章　消除精神內耗：奪回決策力", "chapter": "2.5 臣服與不排斥：像洋流隨起伏前進，把挫折化為養份", "try": "呼吸 → 接受 → 下一步", "tryRef": "2.5【今天就能放下／借力的小動作】"}, {"n": "11", "id": "1z7na1lo_-E", "dur": "1:03", "topic": "以為想完了，其實才剛開始", "sec": "3.1 複利曲線", "part": "第 3 章　複利的力量：持續累積不中斷", "chapter": "3.1 複利曲線：前期緩慢、突破向上的累積之道", "try": "寫下 → 最低版 → 滾動", "tryRef": "3.1【今天就能放下／借力的小動作】"}, {"n": "12", "id": "Xyiaw07QdCA", "dur": "1:04", "topic": "計畫好的放縱，讓人撐得更久", "sec": "3.2 守住複利", "part": "第 3 章　複利的力量：持續累積不中斷", "chapter": "3.2 守住複利：適度獎勵自己，降低意志力消耗、避免情緒中斷", "try": "小目標 → 獎勵 → 最低", "tryRef": "3.2【解方】"}, {"n": "13", "id": "RIpxn5_cq8w", "dur": "1:00", "topic": "貨幣幻覺：帳面變大就覺得賺", "sec": "3.3 從儲蓄到投資", "part": "第 3 章　複利的力量：持續累積不中斷", "chapter": "3.3 從儲蓄到投資：像種子生根發芽，耐心與紀律", "try": "預備金 → 盤點 → 定期", "tryRef": "3.3【今天就能放下／借力的小動作】"}, {"n": "14", "id": "S5W8nPetGvE", "dur": "1:02", "topic": "多數股票，一生贏不了國庫券", "sec": "3.4 指數 ETF 與股債平衡", "part": "第 3 章　複利的力量：持續累積不中斷", "chapter": "3.4 指數 ETF 與股債平衡：長期持有、免於盯盤焦慮", "try": "指數 → 股債 → 再平衡", "tryRef": "3.4【解方】"}, {"n": "15", "id": "wBIq7IWnilA", "dur": "1:01", "topic": "同一個指數，多數人多付了費用", "sec": "3.5 每年再平衡", "part": "第 3 章　複利的力量：持續累積不中斷", "chapter": "3.5 每年再平衡：用最低操作守住資產目標", "try": "列出 → 挑選 → 整合", "tryRef": "3.5【今天就能放下／借力的小動作】"}, {"n": "16", "id": "1hkhDL4Ihf0", "dur": "1:06", "topic": "覺得自己比較窮，就多買彩券", "sec": "4.1 匱乏心態的代價", "part": "第 4 章　防禦力：擺脫匱乏、建立安全邊際", "chapter": "4.1 匱乏心態的代價：羨慕如何讓你輕信錯誤資訊", "try": "覺察 → 轉回 → 基石", "tryRef": "4.1【解方】"}, {"n": "17", "id": "SSYmt8TdGkQ", "dur": "1:07", "topic": "先問是真的嗎，就分得出真假", "sec": "4.2 看穿龐氏與詐騙", "part": "第 4 章　防禦力：擺脫匱乏、建立安全邊際", "chapter": "4.2 看穿龐氏與詐騙：用正確知識當最穩的防禦", "try": "第一問 → 第二問 → 遠離", "tryRef": "4.2【解方】"}, {"n": "18", "id": "u5vccXYpR3o", "dur": "1:00", "topic": "將近一半的人，30 天湊不出兩千美元", "sec": "4.3 安全邊際", "part": "第 4 章　防禦力：擺脫匱乏、建立安全邊際", "chapter": "4.3 安全邊際：儲蓄、緊急金與保險給的選擇自由", "try": "儲蓄 → 預備金 → 保險", "tryRef": "4.3【解方】"}, {"n": "19", "id": "85rKbUCA9Fc", "dur": "0:56", "topic": "意外之財，花得特別快", "sec": "4.4 打破被動收入迷思", "part": "第 4 章　防禦力：擺脫匱乏、建立安全邊際", "chapter": "4.4 打破被動收入迷思：先主動灌溉，才有被動收成", "try": "主動 → 指數 → 不斷", "tryRef": "4.4【解方】"}, {"n": "20", "id": "OKwtWtXZ5uA", "dur": "1:01", "topic": "拒絕邀約，對方沒你想的在意", "sec": "4.5 守住內在領域與人際界線", "part": "第 4 章　防禦力：擺脫匱乏、建立安全邊際", "chapter": "4.5 守住內在領域與人際界線：他人無責任對你負責，確立界線不被操控", "try": "時限 → 挑一個 → 說出口", "tryRef": "4.5【今天就能放下／借力的小動作】"}, {"n": "21", "id": "qzftTWsM62Y", "dur": "1:09", "topic": "AI 的能力邊界是鋸齒狀的", "sec": "5.1 擁抱 AI", "part": "第 5 章　借科技之勢：AI 與第二大腦", "chapter": "5.1 擁抱 AI：補知識點、整理重點、事半功倍", "try": "過濾網 → 翻譯官 → 沙盒", "tryRef": "5.1【解方】"}, {"n": "22", "id": "tP0L_IFhAUI", "dur": "0:59", "topic": "以為只有電腦在聽，就敢說真話", "sec": "5.2 ChatGPT 口語教練", "part": "第 5 章　借科技之勢：AI 與第二大腦", "chapter": "5.2 ChatGPT 口語教練：模擬對話訓練、Notion 記錄反覆精修", "try": "沙盒 → 反饋 → 累積", "tryRef": "5.2【解方】"}, {"n": "23", "id": "YXSGrXZuiqA", "dur": "1:00", "topic": "睡前寫下待辦，睡得比較快", "sec": "5.3 第二大腦", "part": "第 5 章　借科技之勢：AI 與第二大腦", "chapter": "5.3 第二大腦：把記憶外包給 Notion 與雲端，大腦只管思考", "try": "放捷徑 → 三秒 → 忘掉", "tryRef": "5.3【今天就能放下／借力的小動作】"}, {"n": "24", "id": "IZpSPUXNdAo", "dur": "1:02", "topic": "家電省下的時間，改變了一個世代", "sec": "5.4 投資好工具與系統化", "part": "第 5 章　借科技之勢：AI 與第二大腦", "chapter": "5.4 投資好工具與系統化：別吝嗇花錢買時間（iPad／外送等）", "try": "工具 → 外包 → 自動", "tryRef": "5.4【解方】"}, {"n": "25", "id": "DwTNfdUivWI", "dur": "1:00", "topic": "從終點倒著排，動力更高", "sec": "5.5 上帝視角佈局", "part": "第 5 章　借科技之勢：AI 與第二大腦", "chapter": "5.5 上帝視角佈局：用時間軸與全局思維拆解人生短中長期目標", "try": "終點 → 反推 → 拆解", "tryRef": "5.5【解方】"}, {"n": "26", "id": "RRlI95DlTQE", "dur": "1:03", "topic": "窗外看得到樹，術後恢復比較快", "sec": "6.1 恢復堡壘", "part": "第 6 章　精力管理：把能量留給對的事", "chapter": "6.1 恢復堡壘：打造專屬休息空間（床/光線/椅子/門）", "try": "床與光 → 桌面 → 門", "tryRef": "6.1【解方】"}, {"n": "27", "id": "puhc5IlzuDE", "dur": "1:02", "topic": "睡一晚，找到捷徑的人多一倍", "sec": "6.2 睡眠的超能力", "part": "第 6 章　精力管理：把能量留給對的事", "chapter": "6.2 睡眠的超能力：記憶整理與情緒穩定的關鍵", "try": "睡眠模式 → 放遠 → 默念", "tryRef": "6.2【今天就能放下／借力的小動作】"}, {"n": "28", "id": "Zy2ryrw4KlI", "dur": "1:01", "topic": "待過雜亂的房間，比較快放棄", "sec": "6.3 斷捨離", "part": "第 6 章　精力管理：把能量留給對的事", "chapter": "6.3 斷捨離：清理物品、數位干擾與消耗精力的人際", "try": "物品 → 數位 → 人際", "tryRef": "6.3【解方】"}, {"n": "29", "id": "8PhDMzyYUgU", "dur": "1:03", "topic": "快樂的人，深談比較多", "sec": "6.4 精力 CP 值", "part": "第 6 章　精力管理：把能量留給對的事", "chapter": "6.4 精力 CP 值：把能量投在長期價值與豐盛體驗、拒絕無效社交", "try": "評估 → 家人 → 買時間", "tryRef": "6.4【解方】"}, {"n": "30", "id": "9Wb_GSlZOyI", "dur": "1:03", "topic": "留一點緊急額度，失手後回得來", "sec": "6.5 小習慣與彈性習慣", "part": "第 6 章　精力管理：把能量留給對的事", "chapter": "6.5 小習慣與彈性習慣：把大目標鑲嵌進日常、保持彈性", "try": "迷你版 → 標準版 → 挑戰版", "tryRef": "6.5【解方】"}, {"n": "31", "id": "jv71BjVQ_xw", "dur": "1:00", "topic": "想到錢，就嚐不出巧克力的滋味", "sec": "7.1 活在當下", "part": "第 7 章　安住當下：正念與心智重塑", "chapter": "7.1 活在當下：放下懊悔與焦慮，用五感體驗現在", "try": "看 → 聽 → 嚐", "tryRef": "7.1【解方】"}, {"n": "32", "id": "HtxBTQA_G5A", "dur": "0:55", "topic": "接納負面情緒，心理比較健康", "sec": "7.2 正念觀照", "part": "第 7 章　安住當下：正念與心智重塑", "chapter": "7.2 正念觀照：不評斷、不涉入，讓情緒成為成長動力", "try": "呼吸 → 定位 → 命名", "tryRef": "7.2【解方】"}, {"n": "33", "id": "kcTvhnDCqRI", "dur": "1:02", "topic": "寧可電自己，也不想獨處", "sec": "7.3 放空與發呆的藝術", "part": "第 7 章　安住當下：正念與心智重塑", "chapter": "7.3 放空與發呆的藝術：讓大腦休息、激發靈感", "try": "睡前 → 通勤 → 發呆", "tryRef": "7.3【解方】"}, {"n": "34", "id": "9uQTTMQQSw4", "dur": "1:00", "topic": "最折磨人的，是猜不透", "sec": "7.4 接受不確定與感恩", "part": "第 7 章　安住當下：正念與心智重塑", "chapter": "7.4 接受不確定與感恩：放鬆執著、尋求支持、珍惜擁有", "try": "畫線 → 不可控 → 可控", "tryRef": "7.4【解方】"}, {"n": "35", "id": "5Zv7osQMAnI", "dur": "1:03", "topic": "正念呼吸，讓人放下沉沒成本", "sec": "7.5 無我與冥想", "part": "第 7 章　安住當下：正念與心智重塑", "chapter": "7.5 無我與冥想：放空思緒、連結能量，減輕現實的痛苦", "try": "籃子 → 放入 → 放下", "tryRef": "7.5【解方】"}, {"n": "36", "id": "09DmEJZNcWk", "dur": "0:55", "topic": "原諒自己的拖延，下次比較不拖", "sec": "8.1 停止自我否定", "part": "第 8 章　順勢人生的終局：肯定自我與終身學習", "chapter": "8.1 停止自我否定：相信自己獨特的靈魂與創造力", "try": "寫下 → 畫叉 → 丟掉", "tryRef": "8.1【今天就能放下／借力的小動作】"}, {"n": "37", "id": "SF5T2MDB_zY", "dur": "1:06", "topic": "遊戲化挑戰，每天多走九百步", "sec": "8.2 人生遊戲化", "part": "第 8 章　順勢人生的終局：肯定自我與終身學習", "chapter": "8.2 人生遊戲化：把挑戰當沉浸式遊戲，享受升級過關", "try": "選魔王 → 改名 → 通關", "tryRef": "8.2【今天就能放下／借力的小動作】"}, {"n": "38", "id": "lZrM7QtawUg", "dur": "1:00", "topic": "學有挑戰的新技能，記憶變好", "sec": "8.3 終身學習", "part": "第 8 章　順勢人生的終局：肯定自我與終身學習", "chapter": "8.3 終身學習：跨領域、提早累積，用認知升級換自由", "try": "選書 → 省時間 → 讀", "tryRef": "8.3【今天就能放下／借力的小動作】"}, {"n": "39", "id": "Sc_vM9UUurg", "dur": "1:02", "topic": "以為要教人，就學得更好", "sec": "8.4 經驗傳承", "part": "第 8 章　順勢人生的終局：肯定自我與終身學習", "chapter": "8.4 經驗傳承：把碎片記憶與經驗數位化、像導師般傳承", "try": "開一頁 → 三分鐘 → 解法", "tryRef": "8.4【今天就能放下／借力的小動作】"}, {"n": "40", "id": "K7WpyDhDHik", "dur": "0:57", "topic": "放下達不到的，投入走得動的", "sec": "8.5 順勢而活", "part": "第 8 章　順勢人生的終局：肯定自我與終身學習", "chapter": "8.5 順勢而活：把握當下、隨勢而行的從容人生", "try": "上坡 → 下坡 → 阻礙", "tryRef": "8.5【解方】"}];
+const PLAYLIST = "PLSS2MNhUy9f4";
+(function () {
+  var CODE = 'jieli', KEY = 'reader_seen_' + CODE, seen = {}, store = true, list = document.getElementById('list');
+  try { seen = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) { store = false; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function track(n) { try { if (window.clarity) clarity('event', n); } catch (e) {} }
+  if (PLAYLIST) { var pa = document.getElementById('playall'); pa.href = 'https://www.youtube.com/playlist?list=' + PLAYLIST; pa.hidden = false; }
+
+  /* 「第一部：底層重塑——大腦…」「第 1 章　心財同源：富足…」都拆成 編號／名稱／說明 */
+  function split(p) {
+    var m = p.match(/^(第[^：　]+?[部章])[：　\s]*(.*)$/), no = m ? m[1] : '', r = m ? m[2] : p, i = r.search(/——|：/);
+    return { no: no, nm: i < 0 ? r : r.slice(0, i), need: i < 0 ? '' : r.slice(i).replace(/^(——|：)/, '') };
+  }
+  /* 帶著播放清單開：看完會接下一支，不會跳去別人的影片 */
+  function yt(v) { return 'https://www.youtube.com/watch?v=' + v.id + (PLAYLIST ? '&list=' + PLAYLIST : ''); }
+  function row(v) {
+    var secs = (v.ch || []).map(function (c) { return '<p class="sec"><b>' + esc(c[0]) + '</b>' + esc(c[1]) + '</p>'; }).join('');
+    var sub = v.chapter || (v.ch && v.ch.length ? v.ch[0][0] + ' ' + v.ch[0][1] : '');
+    if (!v.chapter) secs = (v.ch || []).length > 1 ? secs : '';
+    return '<li class="ep" id="v' + v.n + '" data-n="' + v.n + '"><span class="dot" aria-hidden="true">' + Number(v.n) + '</span>' +
+      '<div class="txt"><h3><a href="' + esc(yt(v)) + '" target="_blank" rel="noopener" aria-label="第 ' + Number(v.n) + ' 支：' + esc(v.topic) + '（在 YouTube 開啟）">' + esc(v.topic) + '</a></h3><p>' + esc(sub) + '</p><span class="last">上次看到這裡</span></div>' +
+      '<div class="player"><img src="' + esc(v.id ? 'https://i.ytimg.com/vi/' + v.id + '/hq1.jpg' : v.thumb) + '" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">' + v.dur + '</span></div>' +
+      '<div class="more">' + secs + (v.try ? '<p class="try"><b>看完試試看</b>' + esc(v.try) + (v.tryRef && (v.ch || []).length !== 1 ? '<span>（' + esc(v.tryRef) + '）</span>' : '') + '</p>' : '') + '</div>' +
+      '<label class="seen" hidden><input type="checkbox">看過了</label></li>';
+  }
+  var parts = [], by = {};
+  VIDEOS.forEach(function (v) {
+    by[v.n] = v; var l = parts[parts.length - 1];
+    if (!l || l.p !== (v.part || '')) parts.push(l = { p: v.part || '', items: [] });
+    l.items.push(v);
+  });
+  list.innerHTML = parts.map(function (p, i) {
+    var rows = p.items.map(row).join('');
+    var nums = '<div class="nums">' + p.items.map(function (v) { return '<a href="#v' + v.n + '" data-n="' + v.n + '">' + v.n + '</a>'; }).join('') + '</div>';
+    var s = p.p ? split(p.p) : { no: '', nm: '全部影片', need: '' };
+    if (!p.p) rows = '<li>' + nums + '</li>' + rows;          /* 沒有分章的書：展開後號碼也留著 */
+    return '<div class="unit"><details id="p' + (i + 1) + '"' + (i ? '' : ' open') + '><summary><span class="no">' + esc(s.no) + '</span><span class="nm">' + esc(s.nm) +
+      '</span><span class="ct"></span>' + (s.need ? '<span class="need">' + esc(s.need) + '</span>' : '') + '</summary><ol class="line">' + rows + '</ol></details>' + nums + '</div>';
+  }).join('');
+
+  /* 進度存在讀者自己的瀏覽器：seen = {"07":1,…,"last":"07"} */
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} draw(); }
+  function nextOne() {
+    var ns = VIDEOS.map(function (v) { return v.n; }), i = ns.indexOf(seen.last) + 1;
+    return ns.slice(i).concat(ns.slice(0, i)).filter(function (n) { return !seen[n]; })[0];
+  }
+  function draw() {
+    var n = 0, nx = nextOne();
+    list.querySelectorAll('.ep').forEach(function (li) {
+      var d = !!seen[li.dataset.n]; if (d) n++;
+      li.classList.toggle('done', d); li.classList.toggle('is-last', d && seen.last === li.dataset.n);
+      li.querySelector('.seen input').checked = d;
+    });
+    list.querySelectorAll('.nums a').forEach(function (a) {
+      var d = !!seen[a.dataset.n]; a.classList.toggle('done', d);
+      a.setAttribute('aria-label', '第 ' + Number(a.dataset.n) + ' 支：' + by[a.dataset.n].topic + (d ? '（看過了）' : ''));
+    });
+    list.querySelectorAll('details').forEach(function (u) {
+      var a = u.querySelectorAll('.ep').length, d = u.querySelectorAll('.done').length;
+      u.querySelector('.ct').textContent = d ? '看過 ' + d + '／' + a + ' 支' : a + ' 支';
+    });
+    var p = document.getElementById('prog'); p.hidden = !store;
+    p.querySelector('b').style.width = 100 * n / VIDEOS.length + '%';
+    p.querySelector('span').textContent = '共 ' + VIDEOS.length + ' 支，看過 ' + n + ' 支';
+    var b = document.getElementById('next');
+    b.href = '#v' + (nx || '01'); b.textContent = !n ? '從第 1 支開始看' : nx ? '接著看第 ' + Number(nx) + ' 支' : '再從第 1 支看一次';
+  }
+  if (store) list.querySelectorAll('.ep').forEach(function (li) {
+    var l = li.querySelector('.seen'); l.hidden = false;
+    l.querySelector('input').addEventListener('change', function (e) {
+      if (e.target.checked) seen[li.dataset.n] = 1; else delete seen[li.dataset.n];
+      save();
+    });
+  });
+  draw();
+  /* 再回來時，直接打開上次看到的那一部 */
+  var lastEp = seen.last && document.getElementById('v' + seen.last), lastU = lastEp && lastEp.closest('details');
+  if (lastU) list.querySelectorAll('details').forEach(function (u) { u.open = u === lastU; });
+
+  /* 展開時換成高畫質的同一格；拿不到就維持原圖 */
+  function expand(li) {
+    if (li.classList.contains('open')) return;
+    li.classList.add('open'); var v = by[li.dataset.n]; if (!v.id) return;
+    var big = new Image(); big.onload = function () { if (big.naturalWidth > 480) li.querySelector('.player img').src = big.src; };
+    big.src = 'https://i.ytimg.com/vi/' + v.id + '/maxres1.jpg';
+  }
+  /* 書裡的連結是 #v01～：打開那一部、展開那一支，讓讀者一進來就看到大畫面 */
+  function show(hash) {
+    var t = /^#(v\d{2}|p\d+)$/.test(hash) && document.getElementById(hash.slice(1)); if (!t) return;
+    var u = t.closest('details'); if (u) u.open = true;
+    if (t.classList.contains('ep')) expand(t);
+    t.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', function () { show(location.hash); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    if (a.dataset.track) track(a.dataset.track);
+    if (a.getAttribute('href') === location.hash) show(location.hash);   /* 同一個錨點再點一次也要會動 */
+  });
+  show(location.hash);
+
+  list.addEventListener('click', function (e) {
+    var a = e.target.closest('h3 a'); if (!a) return;
+    var li = a.closest('.ep'), n = li.dataset.n;
+    expand(li); if (store) { seen[n] = 1; seen.last = n; save(); }        /* 不擋連結：記不起來也照樣開 YouTube */
+    track(CODE + '-video-' + n);
+  });
+})();
+</script>
+
+<script>
+/* ──────────────────────────────────────────────────────────────
+   圖片 CDN 退路：jsDelivr 掛掉時自動改用同 repo 的本地 assets/
+   （與其他頁同一份；這頁只有書封走 jsDelivr）
+   ────────────────────────────────────────────────────────────── */
+(function () {
+  var CDN = 'https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/';
+  function toLocal(u) {
+    if (!u) return null;
+    var i = u.indexOf(CDN);
+    return i === -1 ? null : 'assets/' + u.slice(i + CDN.length);
+  }
+  function guard(img) {
+    if (!img || img.dataset.cdnFb) return;
+    img.dataset.cdnFb = '1';
+    img.addEventListener('error', function () {
+      var l = toLocal(img.src);
+      if (l) img.src = l;                 // 換本地路徑後不再重試，避免無限迴圈
+    });
+    if (img.complete && img.naturalWidth === 0) {
+      var l = toLocal(img.src);
+      if (l) img.src = l;
+    }
+  }
+  [].forEach.call(document.images, guard);
+  if (window.MutationObserver) {
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          if (!n || n.nodeType !== 1) return;
+          if (n.tagName === 'IMG') guard(n);
+          else if (n.querySelectorAll) [].forEach.call(n.querySelectorAll('img'), guard);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.__cdnBgFallback = function (el, url) {
+    var probe = new Image();
+    probe.onerror = function () {
+      var l = toLocal(url);
+      if (l) el.style.backgroundImage = "url('" + l + "')";
+    };
+    probe.src = url;
+  };
+})();
+</script>
+</body>
+</html>

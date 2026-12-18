@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程數學學習地圖｜白熊工數攻略</title>
+<meta name="description" content="工程數學從哪一集看起？依單元排好的影片目錄，也可以照題目的樣子找。一集約 10 分鐘，大一聽得懂。">
+<meta property="og:title" content="工程數學學習地圖｜白熊工數攻略">
+<meta property="og:description" content="依單元排好的影片目錄，也可以照題目的樣子找。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whitebear-jerry.github.io/life-os-mvp/emath/">
+<meta property="og:image" content="https://whitebear-jerry.github.io/life-os-mvp/emath/assets/og.jpg?v=20261217">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://whitebear-jerry.github.io/life-os-mvp/emath/">
+<link rel="icon" href="assets/icon.png">
+<script>
+/* 瀏覽統計：只有放上正式網址才會啟動；自己看的時候網址加 ?noclarity=1 就不會算進去 */
+(function(){if(location.hostname!=='whitebear-jerry.github.io')return;
+try{var p=new URLSearchParams(location.search);if(p.get('noclarity')==='1')localStorage.setItem('lifeos_noclarity','1');if(p.get('noclarity')==='0')localStorage.removeItem('lifeos_noclarity');if(localStorage.getItem('lifeos_noclarity')==='1')return}catch(e){}
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xvw80kojx4")})();
+</script>
+<style>
+:root{--ink:#182b43;--soft:#4b6078;--blue:#185f9b;--gold:#a85314;--helmet:#f7bc3d;--green:#087858;--line:#c9d8e6;--paper:#f3f7fb;--night:#10294a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--helmet);outline-offset:3px;border-radius:6px}
+.m{font-family:"STIX Two Text","Times New Roman",Times,serif;font-size:1.08em;white-space:nowrap}
+.m sup{font-size:.68em;line-height:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* 頁首：頻道橫幅的藍圖格線 */
+header{color:#fff;background-color:var(--night);background-image:linear-gradient(rgba(140,190,240,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,240,.11) 1px,transparent 1px);background-size:32px 32px}
+header .wrap{display:grid;grid-template-columns:1fr 210px;gap:28px;align-items:end;padding-top:44px}
+header img{width:210px;height:auto;display:block;transform:scaleX(-1)}
+header .copy{padding-bottom:40px}
+.brand{color:var(--helmet);font-weight:600;text-decoration:none}
+h1{font-size:clamp(32px,6.2vw,48px);line-height:1.2;margin:6px 0 12px;font-weight:800;text-wrap:balance}
+header p{color:#d3e3f3;font-size:17px;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--helmet)}
+.btn.main{background:var(--helmet);color:#182b43}
+.btn.sub{color:#fff;border-color:rgba(211,227,243,.55)}
+.btn.subs{background:#c4302b;border-color:#c4302b;color:#fff;gap:10px}
+.btn.subs::before{content:"";border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
+.btn:hover{filter:brightness(1.08)}
+
+section{padding:44px 0 4px}
+h2{font-size:26px;line-height:1.35;font-weight:800}
+.lead{color:var(--soft);margin:6px 0 18px;max-width:38em;text-wrap:balance}
+
+/* 照題目找 */
+.stuck{border-top:2px solid var(--ink)}
+.stuck li{display:grid;grid-template-columns:230px 1fr auto;gap:4px 20px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.stuck .q{font-size:19px;font-weight:600}
+.stuck .q .m{font-weight:400}
+.stuck .why{color:var(--soft)}
+.go{font-weight:700;text-align:right;color:var(--soft)}
+.go[href]{color:var(--blue)}
+.go small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+
+.find{border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.find[open]{border-bottom:0}
+.find summary{grid-template-columns:1fr auto;gap:0 14px;align-items:center;padding:0 0 16px;border-radius:10px}
+.find[open] summary{padding-bottom:4px}
+.find summary::after{display:none}
+.find h2 span{display:inline-block}
+.tg,.fold{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border:2px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700;line-height:1;cursor:pointer}
+.tg::after,.fold::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.find[open] .tg::after,.fold::after{transform:translateY(3px) rotate(225deg)}
+.find[open] .tg .c,.find:not([open]) .tg .o{display:none}
+.find summary:hover .tg,.fold:hover{filter:brightness(1.12)}
+.fold{width:100%;min-height:50px;margin-top:16px}
+
+/* 單元 */
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--soft)}
+.prog i{flex:0 0 160px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--green)}
+.unit{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+summary{display:grid;grid-template-columns:auto 1fr auto 34px;gap:2px 14px;align-items:baseline;padding:16px 20px;cursor:pointer;list-style:none;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--blue) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5l5 5 5-5'/%3E%3C/svg%3E");align-self:center;justify-self:center;grid-column:4;grid-row:1}
+.unit[open] summary::after{transform:rotate(180deg)}
+.no{color:var(--blue);font-weight:600}
+.nm{font-size:20px;font-weight:800}
+.ct{color:var(--soft)}
+.need{grid-column:1/-1;color:var(--soft);font-size:15px}
+.line{padding:6px 20px 18px}
+.ep{position:relative;display:grid;grid-template-columns:36px 1fr;gap:0 16px;padding:10px 0}
+.ep.has{grid-template-columns:36px 1fr 184px;grid-template-rows:auto 1fr;align-items:start;padding:14px 0}
+.ep::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--line)}
+.ep:first-child::before{top:24px}
+.ep:last-child::before{bottom:calc(100% - 24px)}
+.dot{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);color:var(--soft);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.live .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.done .dot{background:var(--green);border-color:var(--green)}
+.txt{padding-top:4px;min-width:0}
+.ep h4{font-size:17px;line-height:1.55;font-weight:700;text-wrap:balance}
+.ep p{color:var(--soft);font-size:15px}
+.ep img{width:100%;height:auto;border-radius:8px;display:block}
+.ep.has:not(.live) img{opacity:.62}
+.more{grid-column:2;min-width:0}
+.ep.has .txt{grid-column:2}
+.ep.has img{grid-column:3;grid-row:1/span 2}
+.ep h4 a:not([href]){color:var(--ink)}
+.when{color:var(--gold);font-weight:600;font-size:15px}
+.when span{white-space:nowrap}
+.live .when{color:var(--green)}
+.seen{position:relative;z-index:1;font-size:15px;display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.seen[hidden]{display:none}
+.seen input{width:20px;height:20px;accent-color:var(--green);margin:0}
+.live h4 a::after{content:"";position:absolute;inset:0}
+
+.join{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:32px;padding:22px 24px;border-radius:14px;background:var(--night);color:#d3e3f3}
+.join b{color:#fff;font-size:18px}
+.join .btn{flex:none}
+
+footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+
+@media(max-width:640px){
+  header .wrap{grid-template-columns:1fr 104px;gap:8px;padding-top:28px}
+  header img{width:118px;margin-left:-14px}
+  header .copy{display:contents}
+  .head{grid-column:1/2;padding-bottom:16px}
+  .rest{grid-column:1/-1;padding:16px 0 28px;grid-row:2}
+  .stuck li{grid-template-columns:1fr;padding:14px 0}
+  .go{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;text-align:left}
+  summary{padding:14px 16px;gap:0 10px}
+  .no{grid-column:1/3;font-size:14px}.nm{grid-column:1/3;grid-row:2}.ct{grid-column:3;grid-row:2;font-size:15px}summary::after{grid-row:2}
+  .line{padding:4px 16px 14px}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acts .btn{justify-content:center;padding:8px 6px}
+  .acts .subs{grid-column:1/-1}
+  .join{display:block;padding:20px}
+  .join .btn{display:flex;justify-content:center;margin-top:14px}
+  .ep{gap:0 12px}
+  .ep.has{grid-template-columns:36px 1fr 96px}
+  .ep.has img{border-radius:6px;grid-row:1}
+  .more{grid-column:2/-1;padding-top:4px}
+  h2{font-size:clamp(21px,6vw,24px)}
+  .find h2 span{display:block}
+  .prog{gap:12px}.prog i{flex-basis:92px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="copy">
+    <div class="head"><a class="brand" href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg">白熊工數攻略</a><h1>工程數學<br>學習地圖</h1></div>
+    <div class="rest"><p>一集約 10 分鐘，只教一個新工具。<br>不知道從哪裡開始，就從 EP01 看。</p>
+    <div class="acts"><a class="btn main" href="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw">從 EP01 開始看</a><a class="btn sub" id="latest" href="https://www.youtube.com/playlist?list=PLVGKOKGDpJUw">打開播放清單</a><a class="btn subs" href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg?sub_confirmation=1">訂閱頻道</a></div></div>
+  </div>
+  <img src="assets/bear.webp" width="340" height="401" alt="戴安全帽的白熊老師">
+</div></header>
+
+<main class="wrap">
+<section aria-labelledby="s1">
+  <details class="find" id="find" open>
+  <summary><h2 id="s1"><span>有一題不會？</span><span>照題目的樣子找</span></h2><span class="tg" aria-hidden="true"><span class="o">收起</span><span class="c">展開</span></span></summary>
+  <p class="lead">先看題目長得像哪一種，再點對應的那一集。</p>
+  <ul class="stuck"><li data-at="2026-12-14T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ = −4<i>x</i><i>y</i><sup>2</sup></span></span><span class="why">x 和 y 可以分到等號兩邊</span><a class="go">EP01 分離變數<small class="when"></small></a></li>
+<li data-at="2026-12-17T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=YdPYEoEjXIM&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ = <i>y</i>/(<i>x</i> + <i>y</i>)</span></span><span class="why">x 和 y 黏在一起分不開，但每一項次數都一樣</span><a class="go">EP02 齊次型與變數代換<small class="when"></small></a></li>
+<li data-at="2026-12-20T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=e1gEMKqhMns&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>M</i> <i>d</i><i>x</i> + <i>N</i> <i>d</i><i>y</i> = 0</span></span><span class="why">題目寫成兩塊相加等於 0</span><a class="go">EP03 正合微分方程<small class="when"></small></a></li>
+<li data-at="2026-12-23T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=6r0LpAWs_o8&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)</span></span><span class="why">右邊只有 x</span><a class="go">EP04 一階線性與積分因子<small class="when"></small></a></li>
+<li data-at="2026-12-27T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=ofBJE5aSUA0&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)<i>y</i><sup><i>n</i></sup></span></span><span class="why">右邊還多了一個 y 的次方</span><a class="go">EP05 白努利方程<small class="when"></small></a></li>
+<li data-at="2027-01-03T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=rH7iTBFgafs&amp;list=PLVGKOKGDpJUw"><span class="q">五種方法都學過</span><span class="why">看到題目，不知道該用哪一種</span><a class="go">EP06 一階總地圖<small class="when"></small></a></li></ul>
+  <button type="button" class="fold">收起來</button>
+  </details>
+</section>
+
+<section aria-labelledby="s2">
+  <h2 id="s2">從頭學，照單元看</h2>
+  <p class="lead">學校教的順序不一樣沒關係，每個單元都寫了先要會什麼。</p>
+  <div class="prog" id="prog" hidden><i><b></b></i><span></span></div>
+  <details class="unit" id="unit1" open><summary><span class="no">第一單元</span><span class="nm">一階微分方程</span><span class="ct" data-n="7">7 集，還沒上架</span><span class="need">先要會：大一微積分的微分和積分</span></summary><ol class="line"><li class="ep has" data-ep="1" data-at="2026-12-14T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw"><span class="dot">1</span><div class="txt"><h4><a>分離變數</a></h4><span class="when"></span></div><img src="assets/ep01.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>把 x 和 y 分到等號兩邊，各自積分。</p><label class="seen" hidden><input type="checkbox"> 看完了</label></div></li>
+<li class="ep has" data-ep="2" data-at="2026-12-17T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=YdPYEoEjXIM&amp;list=PLVGKOKGDpJUw"><span class="dot">2</span><div class="txt"><h4><a>齊次型與變數代換</a></h4><span class="when"></span></div><img src="assets/ep02.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>x 和 y 黏在一起，就換一個變數 <span class="m"><i>v</i> = <i>y</i>/<i>x</i></span>。</p><label class="seen" hidden><input type="checkbox"> 看完了</label></div></li>
+<li class="ep has" data-ep="3" data-at="2026-12-20T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=e1gEMKqhMns&amp;list=PLVGKOKGDpJUw"><span class="dot">3</span><div class="txt"><h4><a>正合微分方程</a></h4><span class="when"></span></div><img src="assets/ep03.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>交叉微分兩邊相等，就能拼回原本的函數。</p><label class="seen" hidden><input type="checkbox"> 看完了</label></div></li>
+<li class="ep has" data-ep="4" data-at="2026-12-23T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=6r0LpAWs_o8&amp;list=PLVGKOKGDpJUw"><span class="dot">4</span><div class="txt"><h4><a>一階線性與積分因子</a></h4><span class="when"></span></div><img src="assets/ep04.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>乘上一個函數，左邊就變成一個乘積的微分。</p><label class="seen" hidden><input type="checkbox"> 看完了</label></div></li>
+<li class="ep has" data-ep="5" data-at="2026-12-27T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=ofBJE5aSUA0&amp;list=PLVGKOKGDpJUw"><span class="dot">5</span><div class="txt"><h4><a>白努利方程</a></h4><span class="when"></span></div><img src="assets/ep05.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>右邊多了 <span class="m"><i>y</i><sup><i>n</i></sup></span>，換成 u 就變回一階線性。</p><label class="seen" hidden><input type="checkbox"> 看完了</label></div></li>
+<li class="ep has" data-ep="6" data-at="2027-01-03T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=rH7iTBFgafs&amp;list=PLVGKOKGDpJUw"><span class="dot">6</span><div class="txt"><h4><a>一階總地圖</a></h4><span class="when"></span></div><img src="assets/ep06.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>拿到題目先問四個問題，就知道走哪條路。</p><label class="seen" hidden><input type="checkbox"> 看完了</label></div></li>
+<li class="ep"><span class="dot">7</span><div class="txt"><h4>一階應用</h4><p>咖啡多久會涼？把一段話寫成方程式。</p></div></li></ol></details>
+<details class="unit" id="unit2"><summary><span class="no">第二單元</span><span class="nm">二階微分方程</span><span class="ct" data-n="11">11 集，還沒上架</span><span class="need">先要會：一階微分方程</span></summary><ol class="line"><li class="ep"><span class="dot">8</span><div class="txt"><h4>為什麼有兩個常數</h4><p>微分兩次，解裡就有兩個還沒決定的數。</p></div></li>
+<li class="ep"><span class="dot">9</span><div class="txt"><h4>兩個不同實根</h4><p>猜 <span class="m"><i>y</i> = <i>e</i><sup><i>r</i><i>x</i></sup></span>，微分方程變成一元二次方程式。</p></div></li>
+<li class="ep"><span class="dot">10</span><div class="txt"><h4>重根</h4><p>只找到一個解時，為什麼要多乘一個 x。</p></div></li>
+<li class="ep"><span class="dot">11</span><div class="txt"><h4>補底子：複數與歐拉公式</h4><p><span class="m"><i>e</i><sup><i>i</i><i>x</i></sup></span> 為什麼會變成 cos 和 sin。</p></div></li>
+<li class="ep"><span class="dot">12</span><div class="txt"><h4>複數根</h4><p>彈簧為什麼會來回振盪。</p></div></li>
+<li class="ep"><span class="dot">13</span><div class="txt"><h4>待定係數法（一）</h4><p>右邊長什麼樣，就先猜什麼樣的解。</p></div></li>
+<li class="ep"><span class="dot">14</span><div class="txt"><h4>待定係數法（二）</h4><p>猜的撞到原本的解怎麼辦？順便看懂共振。</p></div></li>
+<li class="ep"><span class="dot">15</span><div class="txt"><h4>參數變換法</h4><p>猜不出來的時候，把常數換成函數。</p></div></li>
+<li class="ep"><span class="dot">16</span><div class="txt"><h4>尤拉－柯西方程</h4><p>係數是 <span class="m"><i>x</i><sup>2</sup></span> 和 x 的時候，改猜 <span class="m"><i>y</i> = <i>x</i><sup><i>m</i></sup></span>。</p></div></li>
+<li class="ep"><span class="dot">17</span><div class="txt"><h4>降階法</h4><p>已經知道一個解，怎麼找出另一個。</p></div></li>
+<li class="ep"><span class="dot">18</span><div class="txt"><h4>二階應用</h4><p>彈簧和電路，寫出來是同一種方程式。</p></div></li></ol></details>
+<details class="unit" id="unit3"><summary><span class="no">第三單元</span><span class="nm">拉普拉斯轉換</span><span class="ct" data-n="8">8 集，還沒上架</span><span class="need">先要會：二階微分方程</span></summary><ol class="line"><li class="ep"><span class="dot">19</span><div class="txt"><h4>補底子：瑕積分與定義</h4><p>積分積到無限大，是什麼意思。</p></div></li>
+<li class="ep"><span class="dot">20</span><div class="txt"><h4>基本轉換表</h4><p>常用的轉換，一個一個算出來。</p></div></li>
+<li class="ep"><span class="dot">21</span><div class="txt"><h4>平移定理</h4><p>乘上 <span class="m"><i>e</i><sup><i>a</i><i>t</i></sup></span>，轉換後只是往旁邊移。</p></div></li>
+<li class="ep"><span class="dot">22</span><div class="txt"><h4>部分分式與反轉換</h4><p>把分式拆小，再查表轉回來。</p></div></li>
+<li class="ep"><span class="dot">23</span><div class="txt"><h4>解初值問題</h4><p>微分方程變成代數題，解完再轉回來。</p></div></li>
+<li class="ep"><span class="dot">24</span><div class="txt"><h4>階梯函數</h4><p>開關打開的那一刻，怎麼寫成算式。</p></div></li>
+<li class="ep"><span class="dot">25</span><div class="txt"><h4>脈衝函數</h4><p>鎚子敲一下，怎麼寫成算式。</p></div></li>
+<li class="ep"><span class="dot">26</span><div class="txt"><h4>摺積</h4><p>兩個轉換相乘，轉回來會是什麼。</p></div></li></ol></details>
+<details class="unit" id="unit4"><summary><span class="no">第四單元</span><span class="nm">線性代數</span><span class="ct" data-n="10">10 集，還沒上架</span><span class="need">可以直接從這裡開始</span></summary><ol class="line"><li class="ep"><span class="dot">27</span><div class="txt"><h4>矩陣在做什麼</h4></div></li>
+<li class="ep"><span class="dot">28</span><div class="txt"><h4>矩陣乘法</h4></div></li>
+<li class="ep"><span class="dot">29</span><div class="txt"><h4>高斯消去法</h4></div></li>
+<li class="ep"><span class="dot">30</span><div class="txt"><h4>秩，與解有幾個</h4></div></li>
+<li class="ep"><span class="dot">31</span><div class="txt"><h4>行列式</h4></div></li>
+<li class="ep"><span class="dot">32</span><div class="txt"><h4>反矩陣</h4></div></li>
+<li class="ep"><span class="dot">33</span><div class="txt"><h4>線性獨立與基底</h4></div></li>
+<li class="ep"><span class="dot">34</span><div class="txt"><h4>特徵值</h4></div></li>
+<li class="ep"><span class="dot">35</span><div class="txt"><h4>特徵向量與對角化</h4></div></li>
+<li class="ep"><span class="dot">36</span><div class="txt"><h4>對稱矩陣</h4></div></li></ol></details>
+<details class="unit" id="unit5"><summary><span class="no">第五單元</span><span class="nm">聯立微分方程</span><span class="ct" data-n="3">3 集，還沒上架</span><span class="need">先要會：一階微分方程、線性代數的特徵值</span></summary><ol class="line"><li class="ep"><span class="dot">37</span><div class="txt"><h4>寫成矩陣</h4></div></li>
+<li class="ep"><span class="dot">38</span><div class="txt"><h4>用特徵值解</h4></div></li>
+<li class="ep"><span class="dot">39</span><div class="txt"><h4>重根、複數根與相平面</h4></div></li></ol></details>
+<details class="unit" id="unit6"><summary><span class="no">第六單元</span><span class="nm">級數解</span><span class="ct" data-n="3">3 集，還沒上架</span><span class="need">先要會：二階微分方程</span></summary><ol class="line"><li class="ep"><span class="dot">40</span><div class="txt"><h4>補底子：冪級數</h4></div></li>
+<li class="ep"><span class="dot">41</span><div class="txt"><h4>級數解法</h4></div></li>
+<li class="ep"><span class="dot">42</span><div class="txt"><h4>奇異點與貝索函數</h4></div></li></ol></details>
+<details class="unit" id="unit7"><summary><span class="no">第七單元</span><span class="nm">傅立葉</span><span class="ct" data-n="6">6 集，還沒上架</span><span class="need">會積 sin 和 cos 就能開始</span></summary><ol class="line"><li class="ep"><span class="dot">43</span><div class="txt"><h4>波形怎麼拆</h4></div></li>
+<li class="ep"><span class="dot">44</span><div class="txt"><h4>正交與係數</h4></div></li>
+<li class="ep"><span class="dot">45</span><div class="txt"><h4>奇偶與半幅</h4></div></li>
+<li class="ep"><span class="dot">46</span><div class="txt"><h4>複數形式</h4></div></li>
+<li class="ep"><span class="dot">47</span><div class="txt"><h4>傅立葉轉換</h4></div></li>
+<li class="ep"><span class="dot">48</span><div class="txt"><h4>轉換的性質</h4></div></li></ol></details>
+<details class="unit" id="unit8"><summary><span class="no">第八單元</span><span class="nm">偏微分方程</span><span class="ct" data-n="6">6 集，還沒上架</span><span class="need">先要會：二階微分方程、傅立葉</span></summary><ol class="line"><li class="ep"><span class="dot">49</span><div class="txt"><h4>怎麼看懂偏微分方程</h4></div></li>
+<li class="ep"><span class="dot">50</span><div class="txt"><h4>熱傳導</h4></div></li>
+<li class="ep"><span class="dot">51</span><div class="txt"><h4>波動</h4></div></li>
+<li class="ep"><span class="dot">52</span><div class="txt"><h4>達朗貝爾解</h4></div></li>
+<li class="ep"><span class="dot">53</span><div class="txt"><h4>拉普拉斯方程</h4></div></li>
+<li class="ep"><span class="dot">54</span><div class="txt"><h4>圓形區域</h4></div></li></ol></details>
+<details class="unit" id="unit9"><summary><span class="no">第九單元</span><span class="nm">向量分析</span><span class="ct" data-n="12">12 集，還沒上架</span><span class="need">先要會：大一微積分，可以直接從這裡開始</span></summary><ol class="line"><li class="ep"><span class="dot">55</span><div class="txt"><h4>內積與外積</h4></div></li>
+<li class="ep"><span class="dot">56</span><div class="txt"><h4>曲線</h4></div></li>
+<li class="ep"><span class="dot">57</span><div class="txt"><h4>偏微分與切平面</h4></div></li>
+<li class="ep"><span class="dot">58</span><div class="txt"><h4>梯度</h4></div></li>
+<li class="ep"><span class="dot">59</span><div class="txt"><h4>散度</h4></div></li>
+<li class="ep"><span class="dot">60</span><div class="txt"><h4>旋度</h4></div></li>
+<li class="ep"><span class="dot">61</span><div class="txt"><h4>線積分</h4></div></li>
+<li class="ep"><span class="dot">62</span><div class="txt"><h4>保守場</h4></div></li>
+<li class="ep"><span class="dot">63</span><div class="txt"><h4>重積分</h4></div></li>
+<li class="ep"><span class="dot">64</span><div class="txt"><h4>面積分與高斯定理</h4></div></li>
+<li class="ep"><span class="dot">65</span><div class="txt"><h4>格林定理</h4></div></li>
+<li class="ep"><span class="dot">66</span><div class="txt"><h4>史托克斯定理</h4></div></li></ol></details>
+<details class="unit" id="unit10"><summary><span class="no">第十單元</span><span class="nm">複變函數</span><span class="ct" data-n="8">8 集，還沒上架</span><span class="need">先要會：二階單元的複數、向量分析的線積分</span></summary><ol class="line"><li class="ep"><span class="dot">67</span><div class="txt"><h4>複數平面</h4></div></li>
+<li class="ep"><span class="dot">68</span><div class="txt"><h4>解析與柯西－黎曼</h4></div></li>
+<li class="ep"><span class="dot">69</span><div class="txt"><h4>初等函數</h4></div></li>
+<li class="ep"><span class="dot">70</span><div class="txt"><h4>複變積分</h4></div></li>
+<li class="ep"><span class="dot">71</span><div class="txt"><h4>柯西定理與公式</h4></div></li>
+<li class="ep"><span class="dot">72</span><div class="txt"><h4>勞倫級數</h4></div></li>
+<li class="ep"><span class="dot">73</span><div class="txt"><h4>留數</h4></div></li>
+<li class="ep"><span class="dot">74</span><div class="txt"><h4>用留數算實積分</h4></div></li></ol></details>
+</section>
+
+<aside class="join"><p><b>這頁會一集一集補上。</b><br>訂閱頻道，新的一集才不會錯過。</p><a class="btn subs" href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg?sub_confirmation=1">訂閱頻道</a></aside>
+</main>
+
+<footer class="wrap">規劃 10 個單元、74 集，集數會跟著製作調整。「看完了」只記在你這台裝置。<br><a href="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg">到 YouTube 頻道</a></footer>
+
+<script>
+(function(){
+  var now=Date.now(), KEY='emath_seen', seen={}, live=[], store=true;
+  try{seen=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store=false}
+  function day(d){var w='日一二三四五六',t=new Date(d.getTime()+(480+d.getTimezoneOffset())*6e4);return '<span>'+(t.getMonth()+1)+'/'+t.getDate()+'（'+w[t.getDay()]+'）</span><wbr><span>'+t.getHours()+':'+('0'+t.getMinutes()).slice(-2)+' 上架</span>'}
+  document.querySelectorAll('[data-at]').forEach(function(li){
+    var at=new Date(li.dataset.at), on=at.getTime()<=now, a=li.querySelector('a'), w=li.querySelector('.when');
+    if(on){a.href=li.dataset.url; li.classList.add('live')}
+    if(!li.dataset.ep){w.innerHTML=on?'':day(at); return}
+    w.innerHTML=on?'看影片':day(at);
+    if(on)live.push(li);
+  });
+  document.querySelectorAll('.stuck li:not([data-at]) .when').forEach(function(w){w.textContent='製作中'});
+  function draw(){
+    var n=0; live.forEach(function(li){var d=!!seen[li.dataset.ep]; li.classList.toggle('done',d); if(d)n++});
+    var p=document.getElementById('prog'); p.hidden=!store||!live.length;
+    p.querySelector('b').style.width=(live.length?100*n/live.length:0)+'%';
+    p.querySelector('span').textContent='已上架 '+live.length+' 集，你看完 '+n+' 集';
+  }
+  live.forEach(function(li){
+    var l=li.querySelector('.seen'), c=l.querySelector('input'); if(!store)return;
+    l.hidden=false; c.checked=!!seen[li.dataset.ep];
+    c.addEventListener('change',function(){if(c.checked)seen[li.dataset.ep]=1;else delete seen[li.dataset.ep]; try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){} draw()});
+  });
+  document.querySelectorAll('.unit').forEach(function(u){var k=u.querySelectorAll('.live').length,c=u.querySelector('.ct'); if(k)c.textContent='已上架 '+k+'／'+c.dataset.n+' 集'});
+  if(live.length>1){var x=live[live.length-1], b=document.getElementById('latest'); b.href=x.dataset.url; b.textContent='看最新一集 EP'+('0'+x.dataset.ep).slice(-2)}
+  draw();
+  /* 開闔：自己關過、打開過的，下次還是那樣 */
+  var FK='emath_fold', fold={};
+  try{fold=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
+  function keep(d,v){fold[d.id]=v?1:0; try{localStorage.setItem(FK,JSON.stringify(fold))}catch(e){}}
+  document.querySelectorAll('details').forEach(function(d){
+    if(d.id in fold)d.open=!!fold[d.id];
+    d.querySelector('summary').addEventListener('click',function(){keep(d,!d.open)});
+  });
+  var find=document.getElementById('find');
+  find.querySelector('.fold').addEventListener('click',function(){
+    find.open=false; keep(find,false);
+    if(find.getBoundingClientRect().top<0)find.scrollIntoView({block:'start',behavior:'instant'});
+    find.querySelector('summary').focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>

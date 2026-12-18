@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思考工具箱 學習地圖｜白熊人生攻略</title>
+<meta name="description" content="一支片一個思考工具。從你卡住的地方找影片，也看得到接下來上什麼片。">
+<meta property="og:title" content="思考工具箱 學習地圖｜白熊人生攻略">
+<meta property="og:description" content="從你卡住的地方找影片，也看得到接下來上什麼片。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whitebear-jerry.github.io/life-os-mvp/toolbox/">
+<meta property="og:image" content="https://whitebear-jerry.github.io/life-os-mvp/toolbox/assets/og.jpg?v=20261218">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://whitebear-jerry.github.io/life-os-mvp/toolbox/">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&amp;display=swap&amp;text=%E4%B8%8A%E4%B8%8B%E4%BD%A0%E4%BE%86%E5%81%9A%E5%85%B7%E5%8D%A1%E5%93%AA%E5%9C%96%E5%9C%A8%E5%9C%B0%E5%AD%B8%E5%AE%8C%E5%AE%9A%E5%AF%AB%E5%B7%A5%E5%BE%97%E6%80%9D%E6%83%85%E6%85%A3%E6%8E%A5%E6%95%88%E6%95%B4%E6%99%82%E6%9B%B4%E6%9B%B8%E6%B1%BA%E7%89%87%E7%8E%87%E7%8F%BE%E7%9B%B2%E7%9C%8B%E7%A9%BF%E7%AE%B1%E7%B7%92%E7%BF%92%E8%80%83%E8%A3%A1%E8%AE%80%E9%96%93%E9%BB%9E%EF%BC%9F">
+<script>
+/* 瀏覽統計：只有放上正式網址才會啟動；自己看的時候網址加 ?noclarity=1 就不會算進去 */
+(function(){if(location.hostname!=='whitebear-jerry.github.io')return;
+try{var p=new URLSearchParams(location.search);if(p.get('noclarity')==='1')localStorage.setItem('lifeos_noclarity','1');if(p.get('noclarity')==='0')localStorage.removeItem('lifeos_noclarity');if(localStorage.getItem('lifeos_noclarity')==='1')return}catch(e){}
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xvw80kojx4")})();
+</script>
+<style>
+/* 底色、主視覺跟 YouTube 頻道橫幅同一套；虛線就是白熊手上那張地圖的路線 */
+:root{--paper:#f6f0e4;--card:#fdfaf4;--ink:#443527;--soft:#6f604e;--rule:#d9cbad;--green:#0a7050;--red:#c4302b;--brown:#7a4b2a;
+  --head:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+img{display:block}
+button{font:inherit;color:inherit}
+a{color:var(--brown)}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px;border-radius:8px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:center;padding-top:36px;padding-bottom:20px}
+header img{width:100%;height:auto}
+.brand{display:inline-block;padding:9px 0;margin:-9px 0;font-weight:600;text-decoration:none}
+.brand:hover{text-decoration:underline}
+h1{font-family:var(--head);font-weight:900;font-size:clamp(33px,5.6vw,50px);line-height:1.22;margin:4px 0 12px}
+.rest p{font-size:17px;color:var(--soft);max-width:26em;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:10px;border:2px solid var(--ink);font-weight:700;text-decoration:none;color:var(--ink);background:transparent}
+.btn.main{background:var(--ink);color:#fffaf0}
+.btn.subs{background:var(--red);border-color:var(--red);color:#fff;gap:10px}
+.btn.subs::before{content:"";border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
+.btn:hover{filter:brightness(1.12)}
+
+/* 上片進度 */
+.now{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden}
+.now>*{padding:16px 20px}
+.now>*+*{border-left:1px solid var(--rule)}
+.now b{font-size:18px}
+.now p{color:var(--soft);font-size:15px}
+.now a{display:block;text-decoration:none;color:inherit}
+.now a:hover b{text-decoration:underline;text-underline-offset:4px}
+.bar{display:flex;gap:3px;margin:10px 0 8px}
+.bar i{flex:1;height:10px;border-radius:3px;background:var(--rule)}
+.bar i.on{background:var(--brown)}
+.bar i.seen{background:var(--green)}
+
+section{padding:44px 0 0}
+h2{font-family:var(--head);font-weight:900;font-size:27px;line-height:1.35}
+.lead{color:var(--soft);margin:4px 0 18px}
+
+/* 主題＝工具箱的一格；收起來時看得到裡面每張工具卡 */
+.tray{--c:var(--brown);background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-bottom:14px;scroll-margin-top:12px}
+summary{display:grid;grid-template-columns:auto 1fr auto 22px;gap:0 14px;align-items:baseline;padding:16px 20px 12px;cursor:pointer;list-style:none;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border:solid var(--c);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg);align-self:center;justify-self:center}
+details[open]>summary::after{transform:translateY(3px) rotate(225deg)}
+.nm{font-family:var(--head);font-weight:900;font-size:21px;color:var(--c)}
+.pain{color:var(--ink)}
+.ct{color:var(--soft);font-size:15px;white-space:nowrap}
+
+.cards{display:flex;flex-wrap:wrap;gap:10px 26px;margin:2px 20px 20px;clip-path:inset(-6px -6px -6px -2px)}
+details[open]+.cards{display:none}
+.cards a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--c);background:#fffdf8;color:var(--c);font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(68,53,39,.10)}
+.cards a:not(:first-child)::before{content:"";position:absolute;right:calc(100% + 3px);top:50%;width:20px;border-top:2px dashed #b79f78}
+.cards a small{font-size:14px;font-weight:400;color:var(--soft)}
+.cards a.wait{border:1.5px dashed #b79f78;background:transparent;color:var(--soft);box-shadow:none;font-weight:600}
+.cards a.done{background:var(--green);border-color:var(--green);color:#fff}
+.cards a.done::after{content:"✓";font-weight:700}
+.cards a.mini::after{content:"1 分鐘";font-size:13px;font-weight:400;color:var(--soft)}
+.cards a.mini.done::after{content:"✓";color:#fff;font-size:inherit;font-weight:700}
+.cards a.mini.wait::after{content:none}
+.cards a:hover{border-color:var(--ink)}
+
+.trail{padding:0 20px 12px}
+.ep{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) 184px;gap:0 16px;padding:14px 0;scroll-margin-top:12px}
+.ep::before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:2px dashed #c9b48e}
+.ep:first-child::before{top:26px}
+.ep:last-child::before{bottom:calc(100% - 26px)}
+.ep:only-child::before{content:none}
+.dot{position:relative;width:20px;height:20px;margin-top:5px;border-radius:50%;background:var(--card);border:2px dashed #b79f78}
+.live .dot{border:0;background:var(--c)}
+.done .dot{background:var(--green)}
+.done .dot::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ep h3{font-size:18px;line-height:1.5;font-weight:700}
+.ep h3 a{color:inherit;text-decoration:none}
+.live h3 a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.live h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.live h3 a:focus-visible{outline:0}
+.live h3 a:focus-visible::after{outline:3px solid var(--c);outline-offset:-2px}
+.live:hover h3 a{text-decoration-color:currentColor}
+.tool{color:var(--soft);font-size:15px}
+.tool b{color:var(--c);margin-right:.5em}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:15px}
+.seen{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.seen input{width:20px;height:20px;accent-color:var(--green);margin:0}
+.bk{position:relative;z-index:1;max-width:30em;margin:6px 0 4px;padding:10px 12px 12px;border:1px solid var(--rule);border-left:4px solid var(--b);border-radius:10px;background:#fffdf8}
+.bk-w{font-size:14px;color:var(--soft)}
+.bk-q{margin:2px 0 10px;font-size:16px;font-weight:700;line-height:1.5}
+.bk-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bk-s a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;border:1.5px solid var(--b);border-radius:8px;color:var(--b);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.bk-s a:hover{background:var(--b);color:#fff}
+.side{align-self:start}
+.pic{display:none;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#e6d9bd}
+.pic img{width:100%;height:100%;object-fit:cover}
+.live .pic{display:block}
+.mini .pic{display:none}
+.tag{font-size:15px;text-align:right;color:var(--soft);padding-top:3px}
+.live:not(.mini) .when{display:none}
+.live .tag{color:var(--c);font-weight:700}
+.when{white-space:nowrap}
+
+/* 接下來上片 */
+.plan{border-top:2px solid var(--ink)}
+.plan a{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:2px 18px;align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+.plan a:hover b{text-decoration:underline;text-underline-offset:4px}
+.plan time{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.plan b{font-size:17px}
+.plan span{color:var(--soft);font-size:15px}
+.plan .ask{display:block}
+.plan li:nth-child(n+5){display:none}
+.plan.all li{display:block}
+.fold{display:block;width:100%;min-height:50px;margin-top:14px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:700;cursor:pointer}
+.fold:hover{background:var(--card)}
+
+.end{display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center;margin-top:44px;padding:24px;border-radius:14px;background:var(--ink);color:#eadfcb}
+.end b{font-size:19px;color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shelf a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 14px;height:100%;padding:14px;border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
+.shelf a:hover b{text-decoration:underline;text-underline-offset:4px}
+.shelf img{width:72px;height:108px;object-fit:cover;border-radius:4px;background:#e6d9bd}
+.shelf b{display:block;font-size:18px;color:var(--c)}
+.shelf span{display:block;font-size:15px;line-height:1.6;color:var(--soft)}
+.more{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.more a{font-weight:700;text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center}
+footer.wrap{margin-top:24px;padding-top:18px;padding-bottom:40px;color:var(--soft);font-size:15px}
+
+@media(max-width:700px){
+  header .wrap{grid-template-columns:minmax(0,1fr) 150px;gap:0 4px;padding-top:22px;padding-bottom:18px}
+  .copy{display:contents}
+  .head{grid-column:1;grid-row:1}
+  header img{grid-column:2;grid-row:1;width:172px;margin-left:-18px}
+  .rest{grid-column:1/-1;grid-row:2;padding-top:8px}
+  h1{font-size:clamp(28px,8.4vw,36px);margin-bottom:0}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .acts .btn{padding:8px 10px;line-height:1.35}
+  .acts .main{grid-column:1/-1}
+  .now{grid-template-columns:1fr}
+  .now>*{padding:14px 16px}
+  .now>*+*{border-left:0;border-top:1px solid var(--rule)}
+  section{padding-top:36px}
+  h2{font-size:24px}
+  summary{grid-template-columns:1fr auto 20px;padding:14px 16px 10px;gap:0 10px}
+  .pain{grid-column:1/-1;grid-row:2}
+  .cards{margin:2px 16px 16px;gap:9px 22px}
+  .cards a{padding:6px 12px}
+  .cards a:not(:first-child)::before{width:16px}
+  .trail{padding:0 16px 8px}
+  .ep{grid-template-columns:20px minmax(0,1fr);gap:0 12px}
+  .txt{grid-column:2}
+  .side{grid-column:2}
+  .live:not(.mini) .side{grid-row:1;margin:2px 0 10px}
+  .pic{max-width:320px}
+  .tag{text-align:left;padding-top:0}
+  .side{margin-top:2px}
+  .plan a{grid-template-columns:94px minmax(0,1fr);gap:0 12px;padding:12px 0}
+  .plan .kind{grid-column:2}
+  .shelf{grid-template-columns:1fr;gap:10px}
+  .more{display:grid}
+  .end{grid-template-columns:1fr;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="copy">
+    <div class="head"><a class="brand" href="https://www.youtube.com/channel/UC14e21r4cRKFeTpeWeC_fxQ" data-track="toolbox-channel">白熊人生攻略</a><h1>思考工具箱<br>學習地圖</h1></div>
+    <div class="rest"><p>一支片一個思考工具。<br>先看真實研究，再帶走今天就能用的一步。</p>
+    <div class="acts"><a class="btn main" id="next" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=niER9yIVMxo&amp;list=PLATxRuB28QdU">從二八法則開始看</a><a class="btn" id="latest" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLATxRuB28QdU">看最新一支</a><a class="btn subs" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC14e21r4cRKFeTpeWeC_fxQ?sub_confirmation=1" data-track="toolbox-subscribe">訂閱頻道</a></div></div>
+  </div>
+  <img src="assets/bear.webp" width="540" height="370" alt="白熊打開工具箱，拿出一張地圖">
+</div></header>
+
+<main class="wrap">
+<div class="now">
+  <div><b id="count">已上架 6 個工具，共 22 個</b><div class="bar" id="bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="mine">點影片開 YouTube，看過的會自動記住。</p></div>
+  <a href="#plan" id="soon"><p>下一支上片</p><b id="soon1"></b><p id="soon2"></p></a>
+</div>
+
+<section aria-labelledby="s1">
+  <h2 id="s1">你現在卡在哪？</h2>
+  <p class="lead">點工具卡，看它解決什麼問題。實線可以看，虛線還沒上片，綠色是看過的。</p>
+  <div class="tray" style="--c:#946026"><details id="study"><summary><span class="nm">讀書學習</span><span class="pain">讀了就忘，練了很久沒進步</span><span class="ct">2／3</span></summary><ol class="trail">
+<li class="ep live" id="t-retrieval" data-key="retrieval" data-tool="檢索練習" data-label="12/1（二）20:00 上片" data-at="2026-12-01T20:00:00+08:00" data-id="PxwUVovMpIo" data-pub><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a href="https://www.youtube.com/watch?v=PxwUVovMpIo&amp;list=PLATxRuB28QdU" target="_blank" rel="noopener">讀了好幾遍，過幾天又忘光</a></h3><p class="tool"><b>檢索練習</b><span>闔上書，花一分鐘寫下記得的，再打開對答案。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#a04f55"><p class="bk-w">這個工具在《人生遊戲》第 27 章</p><p class="bk-q">生活卡住時，你在硬撐還是在除錯？</p><div class="bk-s" role="group" aria-label="到書店看《人生遊戲》"><a href="https://readmoo.com/book/210455098000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=renshengyouxi&amp;utm_content=retrieval" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-game-retrieval">Readmoo</a><a href="https://www.pubu.com.tw/ebook/650682?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=renshengyouxi&amp;utm_content=retrieval" target="_blank" rel="noopener" data-track="toolbox-store-pubu-game-retrieval">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/g3fkwAGv-DOr_2jE-tMLgQ?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=renshengyouxi&amp;utm_content=retrieval" target="_blank" rel="noopener" data-track="toolbox-store-kobo-game-retrieval">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/PxwUVovMpIo/mqdefault.jpg"></div><p class="tag"><span class="when">看 1 分鐘實驗</span></p></div></li>
+<li class="ep live" id="t-practice" data-key="practice" data-tool="刻意練習" data-label="12/12（六）20:00 上片" data-at="2026-12-12T20:00:00+08:00" data-id="JgqYnp0pPeM" data-pub><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a href="https://www.youtube.com/watch?v=JgqYnp0pPeM&amp;list=PLATxRuB28QdU" target="_blank" rel="noopener">練了很久，一直沒進步</a></h3><p class="tool"><b>刻意練習</b><span>今天只修一個小缺點，錄下來自己看。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/JgqYnp0pPeM/mqdefault.jpg"></div><p class="tag"><span class="when">看 1 分鐘實驗</span></p></div></li>
+<li class="ep" id="t-feynman" data-key="feynman" data-tool="費曼學習法" data-label="1/2（六）20:00 上片" data-at="2027-01-02T20:00:00+08:00" data-id="r0z1PZk3D8Y"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">覺得自己懂了，一講就卡住</a></h3><p class="tool"><b>費曼學習法</b><span>講給完全沒學過的人聽，卡住的地方再回去查。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》5.1</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=feynman" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-feynman">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=feynman" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-feynman">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=feynman" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-feynman">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/2（六）20:00 上片</span></p></div></li>
+</ol></details><div class="cards"><a href="#t-retrieval" data-name="檢索練習" class="">檢索練習</a><a href="#t-practice" data-name="刻意練習" class="">刻意練習</a><a href="#t-feynman" data-name="費曼學習法" class=" wait">費曼學習法<small>1/2</small></a></div></div>
+  <div class="tray" style="--c:#406984"><details id="time"><summary><span class="nm">時間效率</span><span class="pain">整天很忙，重要的事還沒動</span><span class="ct">2／4</span></summary><ol class="trail">
+<li class="ep live" id="t-pareto" data-key="pareto" data-tool="二八法則" data-label="12/1（二）20:00 上片" data-at="2026-12-01T20:00:00+08:00" data-id="niER9yIVMxo" data-pub><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a href="https://www.youtube.com/watch?v=niER9yIVMxo&amp;list=PLATxRuB28QdU" target="_blank" rel="noopener">待辦好多，不知道先做哪件</a></h3><p class="tool"><b>二八法則</b><span>列出來、算一算，先做成果最多的那幾件。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682"><p class="bk-w">這個工具在《明辨》2.4</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=pareto" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-pareto">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=pareto" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-pareto">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=pareto" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-pareto">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/niER9yIVMxo/mqdefault.jpg"></div><p class="tag"><span class="when">看 1 分鐘實驗</span></p></div></li>
+<li class="ep live" id="t-urgent" data-key="urgent" data-tool="緊急重要矩陣" data-label="12/9（三）20:00 上片" data-at="2026-12-09T20:00:00+08:00" data-id="1EBjeqbswX0" data-pub><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a href="https://www.youtube.com/watch?v=1EBjeqbswX0&amp;list=PLATxRuB28QdU" target="_blank" rel="noopener">天天在救火，重要的事一直拖</a></h3><p class="tool"><b>緊急重要矩陣</b><span>先替「重要但不急」的事排好哪一天、幾點。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682"><p class="bk-w">這個工具在《明辨》2.5</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=urgent" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-urgent">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=urgent" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-urgent">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=urgent" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-urgent">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/1EBjeqbswX0/mqdefault.jpg"></div><p class="tag"><span class="when">看 1 分鐘實驗</span></p></div></li>
+<li class="ep" id="t-cheese" data-key="cheese" data-tool="瑞士乳酪理論" data-label="12/23（三）20:00 上片" data-at="2026-12-23T20:00:00+08:00" data-id="7dvkzmUrbdY"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">已經很小心，還是一直出錯</a></h3><p class="tool"><b>瑞士乳酪理論</b><span>疊三層防線，不靠「下次細心一點」。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">12/23（三）20:00 上片</span></p></div></li>
+<li class="ep" id="t-ooda" data-key="ooda" data-tool="OODA 迴圈" data-label="12/26（六）20:00 上片" data-at="2026-12-26T20:00:00+08:00" data-id="a9VOYeK-qVY"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">計畫寫好了，第一天就變</a></h3><p class="tool"><b>OODA 迴圈</b><span>先問自己：哪一條前提已經失效了？</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">12/26（六）20:00 上片</span></p></div></li>
+<li class="ep mini" id="t-ai" data-key="ai" data-tool="AI 的能力邊界" data-label="1/8（五）20:00 上片" data-at="2027-01-08T20:00:00+08:00" data-id="3jETfeLKEQE" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">用 AI 變快了，怎麼錯得更多？</a></h3><p class="tool"><b>AI 的能力邊界</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">1/8（五）20:00 上片</span></p></div></li>
+<li class="ep mini" id="t-planning" data-key="planning" data-tool="規劃謬誤" data-label="1/11（一）20:00 上片" data-at="2027-01-11T20:00:00+08:00" data-id="rWOOAe4wej0" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">留了時間，還是做不完</a></h3><p class="tool"><b>規劃謬誤</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">1/11（一）20:00 上片</span></p></div></li>
+</ol></details><div class="cards"><a href="#t-pareto" data-name="二八法則" class="">二八法則</a><a href="#t-urgent" data-name="緊急重要矩陣" class="">緊急重要矩陣</a><a href="#t-cheese" data-name="瑞士乳酪理論" class=" wait">瑞士乳酪理論<small>12/23</small></a><a href="#t-ooda" data-name="OODA 迴圈" class=" wait">OODA 迴圈<small>12/26</small></a><a href="#t-ai" data-name="AI 的能力邊界" class="mini wait">AI 的能力邊界<small>1/8</small></a><a href="#t-planning" data-name="規劃謬誤" class="mini wait">規劃謬誤<small>1/11</small></a></div></div>
+  <div class="tray" style="--c:#a04f55"><details id="decide"><summary><span class="nm">做決定</span><span class="pain">選不出來，或捨不得放手</span><span class="ct">1／6</span></summary><ol class="trail">
+<li class="ep live" id="t-sunk" data-key="sunk" data-tool="沉沒成本" data-label="12/5（六）20:00 上片" data-at="2026-12-05T20:00:00+08:00" data-id="WQEPzXCKqro" data-pub><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a href="https://www.youtube.com/watch?v=WQEPzXCKqro&amp;list=PLATxRuB28QdU" target="_blank" rel="noopener">明知該放手，卻捨不得</a></h3><p class="tool"><b>沉沒成本</b><span>問自己：今天從零開始，還會選它嗎？</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682"><p class="bk-w">這個工具在《明辨》9.3</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=sunk" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-sunk">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=sunk" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-sunk">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=sunk" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-sunk">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/WQEPzXCKqro/mqdefault.jpg"></div><p class="tag"><span class="when">看 1 分鐘實驗</span></p></div></li>
+<li class="ep mini" id="t-stocks" data-key="stocks" data-tool="股票報酬的 4%" data-label="12/25（五）20:00 上片" data-at="2026-12-25T20:00:00+08:00" data-id="1zAWUJPb1yw" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">股市賺的錢，都來自哪些公司？</a></h3><p class="tool"><b>股票報酬的 4%</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">12/25（五）20:00 上片</span></p></div></li>
+<li class="ep" id="t-matrix" data-key="matrix" data-tool="決策矩陣" data-label="12/30（三）20:00 上片" data-at="2026-12-30T20:00:00+08:00" data-id="lhCF9-tzAl0"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">兩個工作，想了一週選不出來</a></h3><p class="tool"><b>決策矩陣</b><span>先寫下重要的條件，再一項一項打分。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》3.1</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=matrix" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-matrix">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=matrix" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-matrix">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=matrix" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-matrix">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">12/30（三）20:00 上片</span></p></div></li>
+<li class="ep mini" id="t-default" data-key="default" data-tool="預設值" data-label="1/4（一）20:00 上片" data-at="2027-01-04T20:00:00+08:00" data-id="dKfAjZvX3xY" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">想存錢，卻一直沒開始</a></h3><p class="tool"><b>預設值</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">1/4（一）20:00 上片</span></p></div></li>
+<li class="ep" id="t-loss" data-key="loss" data-tool="損失規避" data-label="1/6（三）20:00 上片" data-at="2027-01-06T20:00:00+08:00" data-id="dkBVBuAaq7A"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">掉一千塊，比撿到一千塊難過很多</a></h3><p class="tool"><b>損失規避</b><span>問自己：現在沒有它，會花這個價錢買回來嗎？</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》8.4</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=loss" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-loss">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=loss" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-loss">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=loss" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-loss">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/6（三）20:00 上片</span></p></div></li>
+<li class="ep" id="t-cost" data-key="cost" data-tool="機會成本" data-label="1/13（三）20:00 上片" data-at="2027-01-13T20:00:00+08:00" data-id="hyUZTDDburU"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">想換工作，又捨不得年終</a></h3><p class="tool"><b>機會成本</b><span>把「不選」也寫成一個選項，兩邊一起算。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》11.3</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=cost" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-cost">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=cost" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-cost">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=cost" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-cost">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/13（三）20:00 上片</span></p></div></li>
+<li class="ep" id="t-hats" data-key="hats" data-tool="六頂思考帽" data-label="1/16（六）20:00 上片" data-at="2027-01-16T20:00:00+08:00" data-id="KqGcL5Oq864"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">開會吵半天，還是沒結論</a></h3><p class="tool"><b>六頂思考帽</b><span>大家一起戴同一頂帽子，一次只談一個方向。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》第 4 章</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=hats" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-hats">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=hats" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-hats">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=hats" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-hats">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/16（六）20:00 上片</span></p></div></li>
+<li class="ep" id="t-first" data-key="first" data-tool="第一性原理" data-label="1/30（六）20:00 上片" data-at="2027-01-30T20:00:00+08:00" data-id="X-bpXSADtCc"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">一直照以前的做法，走不出去</a></h3><p class="tool"><b>第一性原理</b><span>分清楚哪些真的改不了，哪些只是習慣。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#a04f55" hidden><p class="bk-w">這個工具在《人生遊戲》第 29 章</p><p class="bk-q">生活卡住時，你在硬撐還是在除錯？</p><div class="bk-s" role="group" aria-label="到書店看《人生遊戲》"><a href="https://readmoo.com/book/210455098000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=renshengyouxi&amp;utm_content=first" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-game-first">Readmoo</a><a href="https://www.pubu.com.tw/ebook/650682?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=renshengyouxi&amp;utm_content=first" target="_blank" rel="noopener" data-track="toolbox-store-pubu-game-first">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/g3fkwAGv-DOr_2jE-tMLgQ?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=renshengyouxi&amp;utm_content=first" target="_blank" rel="noopener" data-track="toolbox-store-kobo-game-first">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/30（六）20:00 上片</span></p></div></li>
+</ol></details><div class="cards"><a href="#t-sunk" data-name="沉沒成本" class="">沉沒成本</a><a href="#t-stocks" data-name="股票報酬的 4%" class="mini wait">股票報酬的 4%<small>12/25</small></a><a href="#t-matrix" data-name="決策矩陣" class=" wait">決策矩陣<small>12/30</small></a><a href="#t-default" data-name="預設值" class="mini wait">預設值<small>1/4</small></a><a href="#t-loss" data-name="損失規避" class=" wait">損失規避<small>1/6</small></a><a href="#t-cost" data-name="機會成本" class=" wait">機會成本<small>1/13</small></a><a href="#t-hats" data-name="六頂思考帽" class=" wait">六頂思考帽<small>1/16</small></a><a href="#t-first" data-name="第一性原理" class=" wait">第一性原理<small>1/30</small></a></div></div>
+  <div class="tray" style="--c:#6a568f"><details id="blind"><summary><span class="nm">看穿盲點</span><span class="pain">越想越覺得自己是對的</span><span class="ct">1／7</span></summary><ol class="trail">
+<li class="ep live" id="t-confirm" data-key="confirm" data-tool="確認偏誤" data-label="12/16（三）20:00 上片" data-at="2026-12-16T20:00:00+08:00" data-id="vEF1VX-z2zA" data-pub><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a href="https://www.youtube.com/watch?v=vEF1VX-z2zA&amp;list=PLATxRuB28QdU" target="_blank" rel="noopener">越查，越覺得自己是對的</a></h3><p class="tool"><b>確認偏誤</b><span>問自己：如果我錯了，會看到什麼？</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682"><p class="bk-w">這個工具在《明辨》8.1</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=confirm" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-confirm">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=confirm" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-confirm">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=confirm" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-confirm">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/vEF1VX-z2zA/mqdefault.jpg"></div><p class="tag"><span class="when">看 1 分鐘實驗</span></p></div></li>
+<li class="ep mini" id="t-tapping" data-key="tapping" data-tool="敲歌實驗" data-label="12/18（五）20:00 上片" data-at="2026-12-18T20:00:00+08:00" data-id="taSgUo6a3mg" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">以為講清楚了，對方沒聽懂</a></h3><p class="tool"><b>敲歌實驗</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">12/18（五）20:00 上片</span></p></div></li>
+<li class="ep" id="t-causation" data-key="causation" data-tool="相關不等於因果" data-label="1/9（六）20:00 上片" data-at="2027-01-09T20:00:00+08:00" data-id="4PusDvb9Kbo"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">新聞說「研究發現」，能信嗎？</a></h3><p class="tool"><b>相關不等於因果</b><span>先問：有沒有第三個因素？會不會剛好反過來？</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》7.4</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=causation" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-causation">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=causation" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-causation">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=causation" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-causation">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/9（六）20:00 上片</span></p></div></li>
+<li class="ep" id="t-condition" data-key="condition" data-tool="充分與必要條件" data-label="1/20（三）20:00 上片" data-at="2027-01-20T20:00:00+08:00" data-id="yhkEtkduKUY"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">成功的人都早起，早起就會成功？</a></h3><p class="tool"><b>充分與必要條件</b><span>分清楚「沒有它不行」和「有它就行」。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》6.4</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=condition" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-condition">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=condition" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-condition">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=condition" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-condition">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/20（三）20:00 上片</span></p></div></li>
+<li class="ep" id="t-dunning" data-key="dunning" data-tool="達克效應" data-label="1/23（六）20:00 上片" data-at="2027-01-23T20:00:00+08:00" data-id="jHzSWcGNsAU"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">越外行的人，講話越篤定</a></h3><p class="tool"><b>達克效應</b><span>先寫下自己的預測，事後再對真實結果。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》8.2</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=dunning" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-dunning">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=dunning" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-dunning">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=dunning" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-dunning">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/23（六）20:00 上片</span></p></div></li>
+<li class="ep" id="t-framing" data-key="framing" data-tool="框架效應" data-label="1/27（三）20:00 上片" data-at="2027-01-27T20:00:00+08:00" data-id="a7FHQ11S3xM"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">換個說法，選擇就變了</a></h3><p class="tool"><b>框架效應</b><span>把數字翻面再寫一次，兩句一起看。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》8.3</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=framing" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-framing">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=framing" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-framing">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=framing" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-framing">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">1/27（三）20:00 上片</span></p></div></li>
+<li class="ep" id="t-available" data-key="available" data-tool="可得性捷思" data-label="2/6（六）20:00 上片" data-at="2027-02-06T20:00:00+08:00" data-id="4hRBwIprUeY"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">覺得「到處都是這樣」</a></h3><p class="tool"><b>可得性捷思</b><span>先追到原始來源，再算它占全部的多少。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#9c4682" hidden><p class="bk-w">這個工具在《明辨》8.5</p><p class="bk-q">覺得怪怪的，卻說不出哪裡怪？</p><div class="bk-s" role="group" aria-label="到書店看《明辨》"><a href="https://readmoo.com/book/210510318000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=available" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-mingbian-available">Readmoo</a><a href="https://www.pubu.com.tw/ebook/706027?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=available" target="_blank" rel="noopener" data-track="toolbox-store-pubu-mingbian-available">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/BXq4v8w-qzmB3kmH_KVHwA?sId=8279bf42-8d3d-45b9-87e1-548dbae7f90f&amp;ssId=hg4dlbrf47Cfsj6VCzbgz&amp;cPos=3&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=mingbian&amp;utm_content=available" target="_blank" rel="noopener" data-track="toolbox-store-kobo-mingbian-available">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">2/6（六）20:00 上片</span></p></div></li>
+<li class="ep" id="t-hindsight" data-key="hindsight" data-tool="後見之明" data-label="準備中"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">事後總說「我早就知道」</a></h3><p class="tool"><b>後見之明</b><span>結果出來以前，先寫下當時的判斷。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">準備中</span></p></div></li>
+</ol></details><div class="cards"><a href="#t-confirm" data-name="確認偏誤" class="">確認偏誤</a><a href="#t-tapping" data-name="敲歌實驗" class="mini wait">敲歌實驗<small>12/18</small></a><a href="#t-causation" data-name="相關不等於因果" class=" wait">相關不等於因果<small>1/9</small></a><a href="#t-condition" data-name="充分與必要條件" class=" wait">充分與必要條件<small>1/20</small></a><a href="#t-dunning" data-name="達克效應" class=" wait">達克效應<small>1/23</small></a><a href="#t-framing" data-name="框架效應" class=" wait">框架效應<small>1/27</small></a><a href="#t-available" data-name="可得性捷思" class=" wait">可得性捷思<small>2/6</small></a><a href="#t-hindsight" data-name="後見之明" class=" wait">後見之明<small>準備中</small></a></div></div>
+  <div class="tray" style="--c:#6f6410"><details id="mood"><summary><span class="nm">情緒習慣</span><span class="pain">心情被一件小事帶走</span><span class="ct">0／2</span></summary><ol class="trail">
+<li class="ep" id="t-peak" data-key="peak" data-tool="峰終定律" data-label="12/19（六）20:00 上片" data-at="2026-12-19T20:00:00+08:00" data-id="Zt4KsgEpo80"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">玩得很開心，最後一天全毀了</a></h3><p class="tool"><b>峰終定律</b><span>替收尾多留一點時間，好好結束。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div><div class="bk" style="--b:#946026" hidden><p class="bk-w">這個工具在《心富》第 5 章</p><p class="bk-q">為什麼數字一直漲，心裡還是覺得不夠？</p><div class="bk-s" role="group" aria-label="到書店看《心富》"><a href="https://readmoo.com/book/210482574000101?utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=xinfu&amp;utm_content=peak" target="_blank" rel="noopener" data-track="toolbox-store-readmoo-xinfu-peak">Readmoo</a><a href="https://www.pubu.com.tw/ebook/675997?apKey=e08e864a73&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=xinfu&amp;utm_content=peak" target="_blank" rel="noopener" data-track="toolbox-store-pubu-xinfu-peak">Pubu</a><a href="https://www.kobo.com/tw/zh/ebook/-Na3Y8DD2zy-xPHDzwCZVQ?sId=3cf75d47-f15d-4ca6-ac73-dfec204f958c&amp;ssId=aGe5XPTBGG39RAeuY-atp&amp;cPos=1&amp;utm_source=toolbox&amp;utm_medium=book_card&amp;utm_campaign=xinfu&amp;utm_content=peak" target="_blank" rel="noopener" data-track="toolbox-store-kobo-xinfu-peak">Kobo</a></div></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">12/19（六）20:00 上片</span></p></div></li>
+<li class="ep mini" id="t-alone" data-key="alone" data-tool="獨處電擊實驗" data-label="12/21（一）20:00 上片" data-at="2026-12-21T20:00:00+08:00" data-id="JnLK4jJuznY" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">什麼都不做 15 分鐘，有多難？</a></h3><p class="tool"><b>獨處電擊實驗</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">12/21（一）20:00 上片</span></p></div></li>
+<li class="ep mini" id="t-dont" data-key="dont" data-tool="「我不」和「我不能」" data-label="12/28（一）20:00 上片" data-at="2026-12-28T20:00:00+08:00" data-id="X66RCPjZXbs" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">想戒掉零食，總是忍不住</a></h3><p class="tool"><b>「我不」和「我不能」</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">12/28（一）20:00 上片</span></p></div></li>
+<li class="ep mini" id="t-todo" data-key="todo" data-tool="睡前寫待辦" data-label="1/1（五）20:00 上片" data-at="2027-01-01T20:00:00+08:00" data-id="-fHc9-8bYTo" data-short="1"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">躺在床上，一直想明天的事</a></h3><p class="tool"><b>睡前寫待辦</b><span>1 分鐘實驗</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><p class="tag"><span class="when">1/1（五）20:00 上片</span></p></div></li>
+<li class="ep" id="t-fragile" data-key="fragile" data-tool="反脆弱" data-label="準備中"><span class="dot" aria-hidden="true"></span><div class="txt"><h3><a target="_blank" rel="noopener">一遇到意外，就整個垮掉</a></h3><p class="tool"><b>反脆弱</b><span>先守住最壞的底線，再用小成本去試。</span></p><div class="meta"><label class="seen" hidden><input type="checkbox">看過了</label></div></div><div class="side"><div class="pic"><img alt="" width="320" height="180" loading="lazy" decoding="async"></div><p class="tag"><span class="when">準備中</span></p></div></li>
+</ol></details><div class="cards"><a href="#t-peak" data-name="峰終定律" class=" wait">峰終定律<small>12/19</small></a><a href="#t-alone" data-name="獨處電擊實驗" class="mini wait">獨處電擊實驗<small>12/21</small></a><a href="#t-dont" data-name="「我不」和「我不能」" class="mini wait">「我不」和「我不能」<small>12/28</small></a><a href="#t-todo" data-name="睡前寫待辦" class="mini wait">睡前寫待辦<small>1/1</small></a><a href="#t-fragile" data-name="反脆弱" class=" wait">反脆弱<small>準備中</small></a></div></div>
+</section>
+
+<section id="plan" aria-labelledby="s2">
+  <h2 id="s2">接下來上片</h2>
+  <p class="lead">都是晚上 8 點。時間到了，上面的工具卡會自己變成可以看。</p>
+  <ol class="plan">
+    <li data-at="2026-12-18T20:00:00+08:00" style="--c:#6a568f"><a href="#t-tapping"><time datetime="2026-12-18">12/18（五）</time><div><b>敲歌實驗</b><span class="ask">以為講清楚了，對方沒聽懂</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2026-12-19T20:00:00+08:00" style="--c:#6f6410"><a href="#t-peak"><time datetime="2026-12-19">12/19（六）</time><div><b>峰終定律</b><span class="ask">玩得很開心，最後一天全毀了</span></div><span class="kind">情緒習慣</span></a></li>
+    <li data-at="2026-12-21T20:00:00+08:00" style="--c:#6f6410"><a href="#t-alone"><time datetime="2026-12-21">12/21（一）</time><div><b>獨處電擊實驗</b><span class="ask">什麼都不做 15 分鐘，有多難？</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2026-12-23T20:00:00+08:00" style="--c:#406984"><a href="#t-cheese"><time datetime="2026-12-23">12/23（三）</time><div><b>瑞士乳酪理論</b><span class="ask">已經很小心，還是一直出錯</span></div><span class="kind">時間效率</span></a></li>
+    <li data-at="2026-12-25T20:00:00+08:00" style="--c:#a04f55"><a href="#t-stocks"><time datetime="2026-12-25">12/25（五）</time><div><b>股票報酬的 4%</b><span class="ask">股市賺的錢，都來自哪些公司？</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2026-12-26T20:00:00+08:00" style="--c:#406984"><a href="#t-ooda"><time datetime="2026-12-26">12/26（六）</time><div><b>OODA 迴圈</b><span class="ask">計畫寫好了，第一天就變</span></div><span class="kind">時間效率</span></a></li>
+    <li data-at="2026-12-28T20:00:00+08:00" style="--c:#6f6410"><a href="#t-dont"><time datetime="2026-12-28">12/28（一）</time><div><b>「我不」和「我不能」</b><span class="ask">想戒掉零食，總是忍不住</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2026-12-30T20:00:00+08:00" style="--c:#a04f55"><a href="#t-matrix"><time datetime="2026-12-30">12/30（三）</time><div><b>決策矩陣</b><span class="ask">兩個工作，想了一週選不出來</span></div><span class="kind">做決定</span></a></li>
+    <li data-at="2027-01-01T20:00:00+08:00" style="--c:#6f6410"><a href="#t-todo"><time datetime="2027-01-01">1/1（五）</time><div><b>睡前寫待辦</b><span class="ask">躺在床上，一直想明天的事</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2027-01-02T20:00:00+08:00" style="--c:#946026"><a href="#t-feynman"><time datetime="2027-01-02">1/2（六）</time><div><b>費曼學習法</b><span class="ask">覺得自己懂了，一講就卡住</span></div><span class="kind">讀書學習</span></a></li>
+    <li data-at="2027-01-04T20:00:00+08:00" style="--c:#a04f55"><a href="#t-default"><time datetime="2027-01-04">1/4（一）</time><div><b>預設值</b><span class="ask">想存錢，卻一直沒開始</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2027-01-06T20:00:00+08:00" style="--c:#a04f55"><a href="#t-loss"><time datetime="2027-01-06">1/6（三）</time><div><b>損失規避</b><span class="ask">掉一千塊，比撿到一千塊難過很多</span></div><span class="kind">做決定</span></a></li>
+    <li data-at="2027-01-08T20:00:00+08:00" style="--c:#406984"><a href="#t-ai"><time datetime="2027-01-08">1/8（五）</time><div><b>AI 的能力邊界</b><span class="ask">用 AI 變快了，怎麼錯得更多？</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2027-01-09T20:00:00+08:00" style="--c:#6a568f"><a href="#t-causation"><time datetime="2027-01-09">1/9（六）</time><div><b>相關不等於因果</b><span class="ask">新聞說「研究發現」，能信嗎？</span></div><span class="kind">看穿盲點</span></a></li>
+    <li data-at="2027-01-11T20:00:00+08:00" style="--c:#406984"><a href="#t-planning"><time datetime="2027-01-11">1/11（一）</time><div><b>規劃謬誤</b><span class="ask">留了時間，還是做不完</span></div><span class="kind">1 分鐘實驗</span></a></li>
+    <li data-at="2027-01-13T20:00:00+08:00" style="--c:#a04f55"><a href="#t-cost"><time datetime="2027-01-13">1/13（三）</time><div><b>機會成本</b><span class="ask">想換工作，又捨不得年終</span></div><span class="kind">做決定</span></a></li>
+    <li data-at="2027-01-16T20:00:00+08:00" style="--c:#a04f55"><a href="#t-hats"><time datetime="2027-01-16">1/16（六）</time><div><b>六頂思考帽</b><span class="ask">開會吵半天，還是沒結論</span></div><span class="kind">做決定</span></a></li>
+    <li data-at="2027-01-20T20:00:00+08:00" style="--c:#6a568f"><a href="#t-condition"><time datetime="2027-01-20">1/20（三）</time><div><b>充分與必要條件</b><span class="ask">成功的人都早起，早起就會成功？</span></div><span class="kind">看穿盲點</span></a></li>
+    <li data-at="2027-01-23T20:00:00+08:00" style="--c:#6a568f"><a href="#t-dunning"><time datetime="2027-01-23">1/23（六）</time><div><b>達克效應</b><span class="ask">越外行的人，講話越篤定</span></div><span class="kind">看穿盲點</span></a></li>
+    <li data-at="2027-01-27T20:00:00+08:00" style="--c:#6a568f"><a href="#t-framing"><time datetime="2027-01-27">1/27（三）</time><div><b>框架效應</b><span class="ask">換個說法，選擇就變了</span></div><span class="kind">看穿盲點</span></a></li>
+    <li data-at="2027-01-30T20:00:00+08:00" style="--c:#a04f55"><a href="#t-first"><time datetime="2027-01-30">1/30（六）</time><div><b>第一性原理</b><span class="ask">一直照以前的做法，走不出去</span></div><span class="kind">做決定</span></a></li>
+    <li data-at="2027-02-06T20:00:00+08:00" style="--c:#6a568f"><a href="#t-available"><time datetime="2027-02-06">2/6（六）</time><div><b>可得性捷思</b><span class="ask">覺得「到處都是這樣」</span></div><span class="kind">看穿盲點</span></a></li>
+  </ol>
+  <button type="button" class="fold" hidden></button>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3">書裡寫得更完整</h2>
+  <p class="lead">影片講一個重點。想照著做，可以翻這幾本。</p>
+  <ul class="shelf">
+    <li style="--c:#9c4682"><a href="../link.html?utm_source=yt-toolbox-map#book-mingbian" data-track="toolbox-shelf-mingbian"><img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book8.webp" onerror="this.onerror=null;this.src='../assets/book8.webp'" alt="" width="72" height="108" loading="lazy" decoding="async"><div><b>《明辨》</b><span>二八法則、沉沒成本、緊急重要矩陣等 14 個工具</span></div></a></li>
+    <li style="--c:#a04f55"><a href="../link.html?utm_source=yt-toolbox-map#book-game" data-track="toolbox-shelf-game"><img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book2.webp" onerror="this.onerror=null;this.src='../assets/book2.webp'" alt="" width="72" height="108" loading="lazy" decoding="async"><div><b>《人生遊戲》</b><span>檢索練習、第一性原理</span></div></a></li>
+    <li style="--c:#946026"><a href="../link.html?utm_source=yt-toolbox-map#book-xinfu" data-track="toolbox-shelf-xinfu"><img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book4.webp" onerror="this.onerror=null;this.src='../assets/book4.webp'" alt="" width="72" height="108" loading="lazy" decoding="async"><div><b>《心富》</b><span>峰終定律</span></div></a></li>
+  </ul>
+  <p class="more"><a href="../link.html?utm_source=yt-toolbox-map" data-track="toolbox-bookstore">看白熊全部的書</a><a href="../reading-map.html" data-track="toolbox-readingmap">不知道從哪本開始？看閱讀地圖</a></p>
+</section>
+
+<aside class="end"><p><b>新的工具會一支一支放進來。</b><br>訂閱頻道，新片比較不會錯過。</p><a class="btn subs" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC14e21r4cRKFeTpeWeC_fxQ?sub_confirmation=1" data-track="toolbox-subscribe-end">訂閱頻道</a></aside>
+</main>
+
+<footer class="wrap">看過的紀錄只存在你這台裝置。<br>富足人生演算法｜白熊 著</footer>
+
+<script>
+/* 這頁由 Drive「專題_思考工具箱/學習地圖網頁/產生.py」產生，不要手改 */
+(function(){
+  var KEY='toolbox_seen', FK='toolbox_fold', seen={}, fold={}, store=true, now=Date.now();
+  try{seen=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; fold=JSON.parse(localStorage.getItem(FK)||'{}')||{}; localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){store=false}
+  var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}, id=function(i){return document.getElementById(i)};
+  var eps=$('.ep'), byKey={}; eps.forEach(function(e){byKey[e.dataset.key]=e});
+  function track(n){try{if(window.clarity)clarity('event',n)}catch(e){}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function card(k){return document.querySelector('.cards a[href="#t-'+k+'"]')}
+  function url(e){return e.dataset.short?'https://www.youtube.com/shorts/'+e.dataset.id:'https://www.youtube.com/watch?v='+e.dataset.id+'&list=PLATxRuB28QdU'}
+  function thumb(e){return 'https://i.ytimg.com/vi/'+e.dataset.id+'/mqdefault.jpg'}
+
+  /* 公開＝時間到了；新到期的再看 YouTube 有沒有給縮圖，沒有就是改期了，先不放連結 */
+  function set(e,on){
+    e.classList.toggle('live',on); card(e.dataset.key).classList.toggle('wait',!on);
+    var a=e.querySelector('h3 a'); if(on)a.href=url(e); else a.removeAttribute('href');
+    e.querySelector('.seen').hidden=!on||!store;
+    var b=e.querySelector('.bk'); if(b)b.hidden=!on;
+    var im=e.querySelector('.pic img'); if(on&&im&&!im.src)im.src=thumb(e);
+    e.querySelector('.when').textContent=!on?e.dataset.label:e.dataset.short?'看 1 分鐘實驗':'';
+    var s=card(e.dataset.key).querySelector('small'); if(s)s.hidden=on;
+  }
+  eps.forEach(function(e){
+    if(!e.dataset.at)return;
+    var on=new Date(e.dataset.at).getTime()<=now; set(e,on);
+    if(on&&!e.hasAttribute('data-pub')){var t=new Image(); t.onload=t.onerror=function(){if(t.naturalWidth<=120){e.dataset.label='時間調整中'; set(e,false); draw()}}; t.src=thumb(e)}
+  });
+
+  function at(e){return new Date(e.dataset.at).getTime()}
+  function draw(){
+    var main=eps.filter(function(e){return !e.dataset.short}), live=main.filter(function(e){return e.classList.contains('live')}).sort(function(a,b){return at(a)-at(b)});
+    eps.forEach(function(e){var d=e.classList.contains('live')&&!!seen[e.dataset.key]; e.classList.toggle('done',d); var c=card(e.dataset.key); c.classList.toggle('done',d); e.querySelector('.seen input').checked=d; c.setAttribute('aria-label',c.dataset.name+(d?'（看過了）':e.classList.contains('live')?'':'（'+e.dataset.label+'）'))});
+    var n=live.filter(function(e){return seen[e.dataset.key]}).length;
+    id('count').textContent='已上架 '+live.length+' 個工具，共 '+main.length+' 個';
+    $('#bar i').forEach(function(b,i){b.className=i<n?'seen':i<live.length?'on':''});
+    if(store)id('mine').textContent=!n?'點影片開 YouTube，看過的會自動記住。':n===live.length?'目前上架的，你全部看完了。':'你看過 '+n+' 個，還有 '+(live.length-n)+' 個可以看。';
+    $('.tray').forEach(function(t){var all=$('.ep:not([data-short])',t), l=all.filter(function(e){return e.classList.contains('live')}); t.querySelector('.ct').textContent='已上架 '+l.length+'／'+all.length});
+    var nx=live.filter(function(e){return !seen[e.dataset.key]})[0], b=id('next'), last=live[live.length-1];
+    if(!n)nx=byKey.pareto;
+    if(nx){b.href=url(nx); b.dataset.key=nx.dataset.key; b.textContent=n?'接著看：'+nx.dataset.tool:'從二八法則開始看'} else b.hidden=true;
+    var l=id('latest'); l.href=url(last); l.dataset.key=last.dataset.key; l.textContent='看最新：'+last.dataset.tool;
+  }
+
+  /* 接下來上片：過了時間的自己消失 */
+  var rows=$('.plan li'); rows=rows.filter(function(r){if(new Date(r.dataset.at).getTime()>now)return true; r.remove()});
+  if(rows.length){var f=rows[0]; id('soon1').textContent=f.querySelector('time').textContent+'20:00'; id('soon2').textContent=f.querySelector('b').textContent+'：'+f.querySelector('.ask').textContent}
+  else{id('plan').hidden=true; id('soon').hidden=true; document.querySelector('.now').style.gridTemplateColumns='1fr'}
+  var more=document.querySelector('.fold'), plan=document.querySelector('.plan');
+  if(rows.length>4){more.hidden=false; more.textContent='看全部 '+rows.length+' 支的時間'; more.addEventListener('click',function(){var o=plan.classList.toggle('all'); more.textContent=o?'收起來':'看全部 '+rows.length+' 支的時間'; if(!o)id('plan').scrollIntoView({block:'start'})})}
+
+  function mark(k,v){if(!store)return; if(v)seen[k]=1; else delete seen[k]; put(KEY,seen); draw()}
+  eps.forEach(function(e){e.querySelector('.seen input').addEventListener('change',function(x){mark(e.dataset.key,x.target.checked)})});
+
+  /* 開闔：自己打開過的，下次還是開著 */
+  $('details').forEach(function(d){
+    if(d.id in fold)d.open=!!fold[d.id];
+    d.querySelector('summary').addEventListener('click',function(){fold[d.id]=d.open?0:1; put(FK,fold)});
+  });
+  function show(h){var t=/^#t-[a-z]+$/.test(h)&&id(h.slice(1)); if(!t)return; var d=t.closest('details'); d.open=true; fold[d.id]=1; put(FK,fold); t.scrollIntoView({block:'start'})}
+  addEventListener('hashchange',function(){show(location.hash)});
+  document.addEventListener('click',function(x){
+    var a=x.target.closest('a'); if(!a)return;
+    if(a.dataset.track)track(a.dataset.track);
+    var e=a.closest('.ep'), k=a.dataset.key||(e&&a.parentNode.tagName==='H3'&&a.href?e.dataset.key:'');
+    if(k){mark(k,true); track('toolbox-video-'+k)}
+    if(a.getAttribute('href')===location.hash)show(location.hash);
+  });
+  /* 從哪個平台來的，帶到賣書頁去：threads → threads-toolbox-map */
+  try{var u=new URLSearchParams(location.search).get('utm_source')||sessionStorage.getItem('lifeos_utm')||''; u=u.replace(/-toolbox-map$/,'');
+    if(/^[\w-]{1,30}$/.test(u)&&u!=='yt')$('a[href*="utm_source=yt-toolbox-map"]').forEach(function(a){a.href=a.getAttribute('href').replace('yt-toolbox-map',u+'-toolbox-map')})}catch(e){}
+  draw(); show(location.hash);
+})();
+</script>
+</body>
+</html>
