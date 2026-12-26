@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 讀者專屬頁：不放進網站選單，也不讓搜尋引擎收錄。影片在 YouTube 設為「不公開」 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>《人生複利》讀者專屬影片｜白熊人生攻略</title>
+  <meta name="description" content="《人生複利》讀者專屬：16 支原理動畫，每支對應書中的章節。">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+
+  <!-- 📊 Microsoft Clarity（含作者本人 noclarity 裝置排除開關） -->
+  <script type="text/javascript">
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('noclarity') === '1') localStorage.setItem('lifeos_noclarity', '1');
+      if (p.get('noclarity') === '0') localStorage.removeItem('lifeos_noclarity');
+      if (localStorage.getItem('lifeos_noclarity') === '1') return;  // 作者本人，不載入
+    } catch (e) {}
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xvw80kojx4");
+  })();
+  </script>
+
+  <style>
+  /* 版面與工數學習地圖（emath/）同一套；底色維持全站奶茶色，頁首用每本書自己的顏色 */
+  :root{--paper:#f6f0e4;--card:#fdfaf4;--ink:#443527;--soft:#6f604e;--rule:#d9cbad;--gold:#f0c46b;--green:#0a7050;--c:#7f6b00;--band:#48421e;
+    --serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  h1,h2,h3,p,ol,ul{margin:0;padding:0}
+  ol,ul{list-style:none}
+  a{color:var(--c)}
+  img{display:block}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  .top{color:#fff;background-color:var(--band);background-image:linear-gradient(rgba(255,240,210,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,240,210,.075) 1px,transparent 1px);background-size:32px 32px}
+  .top :focus-visible{outline-color:var(--gold)}
+  .top .wrap{display:grid;grid-template-columns:1fr 176px;gap:28px;align-items:center;padding-top:40px;padding-bottom:40px}
+  .top img{width:176px;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 14px 30px -10px rgba(0,0,0,.55)}
+  .brand{color:var(--gold);font-weight:600}
+  .brand a{color:inherit;text-decoration:none}
+  .brand a:hover{text-decoration:underline}
+  h1{font-family:var(--serif);font-size:clamp(30px,6vw,46px);line-height:1.25;margin:6px 0 12px;font-weight:900}
+  .top .rest p{color:#f3e6d6;font-size:17px;max-width:30em}
+  .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--gold)}
+  .btn.main{background:var(--gold);color:#3a2a1a}
+  .btn.ghost{color:#fff;border-color:rgba(255,240,220,.55)}
+  .btn:hover{filter:brightness(1.08)}
+
+  .notice{margin-top:24px;padding:14px 18px;border:1px dashed var(--rule);border-radius:12px;background:var(--card);font-size:15px;display:grid;gap:4px}
+
+  section{padding:40px 0 4px}
+  h2{font-family:var(--serif);font-size:26px;line-height:1.35;font-weight:900}
+  .sub{color:var(--soft);margin:6px 0 18px}
+
+  .find{margin:0 20px 8px;border-top:2px solid var(--ink)}
+  .find li:last-child{border-bottom:0}
+  #find h2{grid-column:1/4;font-size:22px}
+  #find[open] .off,#find:not([open]) .on{display:none}
+  .find li{position:relative;display:grid;grid-template-columns:240px 1fr auto;gap:4px 20px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--rule)}
+  .find .q{font-size:18px;font-weight:700}
+  .find .why{color:var(--soft);text-wrap:balance}
+  .go{font-weight:700;text-align:right}
+  .go::after{content:"";position:absolute;inset:0}
+
+  .prog{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--soft)}
+  .prog[hidden]{display:none}
+  .prog i{flex:0 0 160px;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+  .prog b{display:block;height:100%;width:0;background:var(--green)}
+
+  .unit{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-bottom:12px}
+  summary{display:grid;grid-template-columns:auto 1fr auto 20px;gap:2px 14px;align-items:baseline;padding:16px 20px;cursor:pointer;list-style:none;border-radius:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:9px;height:9px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);align-self:center;justify-self:center;grid-column:4;grid-row:1}
+  details[open]>summary::after{transform:rotate(225deg)}
+  .no{color:var(--c);font-weight:600}
+  .no:empty{display:none}
+  .no:empty+.nm{grid-column:1/3}
+  .nm{font-family:var(--serif);font-size:20px;font-weight:900}
+  .ct{color:var(--soft);font-size:15px}
+  .need{grid-column:1/-1;color:var(--soft);font-size:15px}
+
+  /* 收起來時也看得到每一支的號碼；看過的變綠。展開後由清單接手 */
+  .nums{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}
+  details[open]+.nums{display:none}
+  .nums a{display:grid;place-items:center;min-width:48px;height:44px;border:1px solid var(--rule);border-radius:22px;background:var(--paper);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;text-decoration:none}
+  .nums a:hover{border-color:var(--c)}
+  .nums a.done{background:var(--green);border-color:var(--green);color:#fff}
+
+  .line{padding:2px 20px 16px}
+  .line .nums{padding:4px 0 14px}
+  .ep{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 184px;grid-template-rows:auto 1fr;gap:0 16px;padding:14px 0;scroll-margin-top:12px}
+  .ep::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--rule)}
+  .ep:first-child::before,li:not(.ep)+.ep::before{top:24px}
+  .ep:last-child::before{bottom:calc(100% - 24px)}
+  .dot{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+  .done .dot{background:var(--green)}
+  .txt{padding-top:4px;min-width:0}
+  .ep h3{font-size:17px;line-height:1.55;font-weight:700}
+  .ep h3 a{color:var(--c);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+  .ep h3 a:hover{text-decoration-color:currentColor}
+  .ep h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:10px}
+  .ep h3 a:focus-visible{outline:0}
+  .ep h3 a:focus-visible::after{outline:3px solid var(--c);outline-offset:-2px}
+  .last{display:none;margin-top:2px;color:var(--green);font-weight:700;font-size:15px}
+  .is-last .last{display:block}
+  .txt p{color:var(--soft);font-size:15px}
+  .player{grid-column:3;grid-row:1/span 2;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#2b231b;align-self:start}
+  .player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+  .play{display:none;position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(40,28,18,.82);place-items:center}
+  .play::before,.dur::before{content:"";border-style:solid;border-color:transparent transparent transparent #fff}
+  .play::before{border-width:12px 0 12px 20px;margin-left:5px}
+  .dur{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:5px;padding:0 7px;border-radius:4px;background:rgba(40,28,18,.88);color:#fff;font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums}
+  .dur::before{border-width:4.5px 0 4.5px 7px}
+  .ep:hover .dur,.ep:hover .play{background:var(--c)}
+  .more{display:none}
+  .seen{grid-column:2;justify-self:start;position:relative;z-index:1;font-size:15px;display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+  .seen[hidden]{display:none}
+  .seen input{width:20px;height:20px;accent-color:var(--green);margin:0}
+
+  /* 從書裡連進來、或點過的那一支：展開成大畫面 */
+  .ep.open{grid-template-rows:none}
+  .open .txt{grid-column:2/-1}
+  .open .player{grid-column:2/-1;grid-row:2;margin-top:10px;width:100%}
+  .open .play{display:grid}
+  .open .dur{font-size:14px}
+  .open .dur::before{content:none}
+  .open .more{display:grid;gap:10px;grid-column:2/-1;padding-top:12px;font-size:15px}
+  .open .seen{grid-column:2/-1}
+  .more .sec{color:var(--soft)}
+  .more .sec b{color:var(--c);margin-right:6px}
+  .try b{display:block;color:var(--c)}
+  .try span{color:var(--soft)}
+
+  .channel{margin-top:40px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px 20px;display:grid;gap:10px;justify-items:start}
+  .channel h2{font-size:22px}
+  .channel p{color:var(--soft);max-width:38em}
+  .channel div{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+  .channel .yt{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;background:#c4302b;color:#fff;font-weight:700;text-decoration:none}
+  .channel .yt:hover{background:#a82722}
+  .channel .tool{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+
+  footer.wrap{margin-top:36px;padding-top:20px;padding-bottom:40px;color:var(--soft);font-size:15px}
+
+  @media(max-width:640px){
+    .top .wrap{grid-template-columns:1fr 92px;gap:0 16px;padding-top:24px;padding-bottom:28px}
+    .top img{width:92px;grid-column:2;grid-row:1;align-self:start;margin-top:4px}
+    .copy{display:contents}
+    .rest{grid-column:1/-1;padding-top:14px}
+    .top .rest p{font-size:16px}
+    .btn{padding:8px 16px}
+    .find{margin:0 16px 4px}
+    .find li{grid-template-columns:1fr;padding:14px 0}
+    .go{text-align:left}
+    h2{font-size:24px}
+    .prog{gap:12px}.prog i{flex-basis:92px}
+    summary{padding:14px 16px;gap:0 10px}
+    #find summary::after{grid-row:1}
+    .no{grid-column:1/3;font-size:14px}.nm{grid-column:1/3;grid-row:2}.ct{grid-column:3;grid-row:2}summary::after{grid-row:2}
+    .line{padding:2px 16px 12px}
+    .nums{padding:0 16px 16px}
+    .ep{grid-template-columns:36px minmax(0,1fr) 112px;gap:0 12px}
+    .dur{right:4px;bottom:4px;font-size:12px;padding:0 5px}
+    .open .player,.open .more,.open .seen{grid-column:1/-1}
+    .open .player{z-index:0}
+    .open::before{bottom:calc(100% - 50px)}
+    .channel{padding:18px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="copy">
+    <div class="head"><p class="brand"><a href="link.html">← 白熊人生攻略</a></p><h1>人生複利<br>讀者專屬影片</h1></div>
+    <div class="rest"><p>共 16 支，每支不到一分鐘。<br>把書中的觀念，配上研究講一遍。</p>
+      <div class="acts"><a class="btn main" id="next" href="#v01" data-track="fuli-next">從第 1 支開始看</a><a class="btn ghost" id="playall" data-track="fuli-playall" target="_blank" rel="noopener" hidden>在 YouTube 依序播放</a></div></div>
+  </div>
+  <img src="https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/book1.webp" alt="《人生複利》封面" width="288" height="432">
+</div></header>
+
+<main class="wrap">
+<div class="notice" role="note"><p>這一頁是給<b>《人生複利》讀者</b>的。影片在 YouTube 設為「不公開」，只有從書裡連進來的你看得到。</p>
+    <p>為了保障每一位買書讀者的權益，請不要轉傳這一頁或影片的連結，謝謝你。</p></div>
+<section aria-labelledby="s1">
+  <div class="unit"><details id="find" open><summary><h2 id="s1">今天遇到哪一種狀況？</h2><span class="need"><span class="on">不用照順序，先找跟你現在最像的那一句。</span><span class="off">點開有 6 句，找跟你現在最像的那一句。</span></span></summary>
+  <ul class="find"><li><span class="q">火氣一直消不掉</span><span class="why">把感受寫成文字，情緒反應會變小。</span><a class="go" href="#v03" data-track="fuli-find-03">03 情緒七傷拳與「寫下來」</a></li><li><span class="q">一被打斷就回不去</span><span class="why">被打斷一次，平均要二十多分鐘才回得來。</span><a class="go" href="#v05" data-track="fuli-find-05">05 打水漂時間與專注力外包</a></li><li><span class="q">想運動，卻一直沒開始</span><span class="why">先換好運動服，踩兩下踏步機就算有做。</span><a class="go" href="#v06" data-track="fuli-find-06">06 微習慣與習慣自動化</a></li><li><span class="q">事情改變不了，越想越氣</span><span class="why">換個角度看，比硬壓情緒有用。</span><a class="go" href="#v10" data-track="fuli-find-10">10 ABC 邏輯框架與認知重評</a></li><li><span class="q">家裡東西越來越多</span><span class="why">堆雜物的那幾坪，也是你花錢買來的。</span><a class="go" href="#v11" data-track="fuli-find-11">11 空間經濟學與視覺皮質的競爭</a></li><li><span class="q">越做越累，又捨不得停</span><span class="why">先問一句：撐下去會損失更多嗎？</span><a class="go" href="#v15" data-track="fuli-find-15">15 沉沒成本與批量處理</a></li></ul></details></div>
+</section>
+<script>
+/* 手機一進來先收起來，少滑一大段；電腦打開。讀者自己點過，就照上次的 */
+(function () {
+  var d = document.getElementById('find'), k = 'reader_find_fuli', v = null;
+  try { v = localStorage.getItem(k); } catch (e) {}
+  d.open = v ? v === '1' : !matchMedia('(max-width:640px)').matches;
+  d.querySelector('summary').addEventListener('click', function () { try { localStorage.setItem(k, d.open ? '0' : '1'); } catch (e) {} });
+})();
+</script>
+<section aria-labelledby="s2">
+  <h2 id="s2">照書的順序看</h2>
+  <p class="sub">點影片會開 YouTube，看過的號碼會變綠。</p>
+  <div class="prog" id="prog" hidden><i><b></b></i><span></span></div>
+  <div id="list"></div>
+</section>
+
+<div class="channel">
+  <h2>喜歡這種講原理的影片嗎？</h2>
+  <p>我在 YouTube 還有一個公開系列《白熊的思考工具箱》，一集講一個工具。這個系列誰都可以看，歡迎分享給朋友。</p>
+  <div><a class="yt" href="https://www.youtube.com/@%E7%99%BD%E7%86%8A%E4%BA%BA%E7%94%9F%E6%94%BB%E7%95%A5?sub_confirmation=1" target="_blank" rel="noopener" data-track="fuli-subscribe">訂閱白熊人生攻略</a><a class="tool" href="https://www.youtube.com/playlist?list=PLATxRuB28QdU" target="_blank" rel="noopener" data-track="fuli-toolbox">看《白熊的思考工具箱》→</a></div>
+</div>
+</main>
+
+<footer class="wrap">看過的紀錄只存在你這台裝置。<br>富足人生演算法｜白熊 著</footer>
+
+<script>
+/* 影片清單：影片資料由各書「讀者專屬頁/產生讀者專屬頁.py」填入；版面改「讀者專屬頁_共用版型」，不要手改這個檔 */
+const VIDEOS = [{"n": "01", "id": "nPF9K901jNc", "dur": "0:48", "topic": "大腦的超級搜尋引擎與選擇性注意", "ch": [["1.1", "人生畫布與大腦的「超級搜尋引擎」"], ["9.3", "行動是宇宙訂單的「確認鍵」"]], "try": "每天固定投入 2 小時深度學習，發出「我是認真的」的訊號", "tryRef": "第 9 章 9.3"}, {"n": "02", "id": "j_4LDcxh5P0", "dur": "0:49", "topic": "大腦的背景程式與電視框架法", "ch": [["1.3", "正念管理：大腦程式的除錯與重啟"], ["10.1", "內在淨化：別讓「情緒垃圾」佔據頻寬"]], "try": "識別雜訊 → 把情緒放進電視機 → 握緊遙控器，隨時轉台或關機", "tryRef": "第 10 章 10.1"}, {"n": "03", "id": "Gz-eLwt-2Cs", "dur": "0:50", "topic": "情緒七傷拳與「寫下來」", "ch": [["1.4", "轉念智慧：停止情緒的「七傷拳」"], ["38.1", "惡念的物理代價：這是一套「七傷拳」"], ["38.2", "情緒清理技術：手機裡的「垃圾桶」"], ["38.3", "穩健處世：比氣長，不比氣盛"]], "try": "日期時間 → 發生事件 → 情緒反應 → 對策分析：怎麼做會更好？", "tryRef": "第 38 章 38.2"}, {"n": "04", "id": "-MTfe0P8X4Y", "dur": "0:54", "topic": "黃金思維圈：為什麼是你的錨", "ch": [["2.1", "層層剝開的溫柔：與內心的深度對話"], ["2.3", "信念的磁鐵效應：世界因你而溫柔"]], "try": "為什麼想要有錢？→ 為什麼需要自由？→ 為什麼陪伴這麼重要？", "tryRef": "第 2 章 2.1"}, {"n": "05", "id": "Tq45gCPM2_w", "dur": "0:49", "topic": "打水漂時間與專注力外包", "ch": [["3.1", "關掉雜訊：別讓「比較」擊碎你的玻璃心"], ["9.1", "拒絕「打水漂」時間：鑑識你的淺薄行為"], ["9.2", "外包你的專注力：讓工具當你的「保鑣」"]], "try": "手機開飛航模式，設定 25 或 50 分鐘，按下開始就只做這件事", "tryRef": "第 9 章 9.2"}, {"n": "06", "id": "0HaAY8ugWms", "dur": "0:49", "topic": "微習慣與習慣自動化", "ch": [["4.2", "意志力是有限的電池：請開啟「低耗能模式」"], ["4.3", "善用科技槓桿：打造你的「自動打水器」"]], "try": "只要換好運動服、踩 2 下踏步機；想變有創意，每天做 1 分鐘白日夢", "tryRef": "第 4 章 4.2"}, {"n": "07", "id": "m2btD3kHK2I", "dur": "0:46", "topic": "睡眠經濟學與大腦的夜間清潔", "ch": [["5.1", "睡眠經濟學：投報率最高的那筆投資，叫睡覺"], ["24.3", "安定的實踐：活在當下的邊界感"]], "try": "要 22:00 入睡，就設一個 21:30 的鬧鐘，睡前聽輕音樂、深呼吸、感謝今天的自己", "tryRef": "第 5 章 5.1"}, {"n": "08", "id": "du1xWpisEeg", "dur": "0:50", "topic": "以息養股 vs 頻繁交易的摩擦成本", "ch": [["5.3", "財務自由的實踐：耐心是唯一的捷徑"], ["15.3", "投資的修羅場：別當那隻舔血的北極熊"]], "try": "股票型 ETF 為核心、投資等級債與短債打底，固定時間、固定金額投入", "tryRef": "第 5 章 5.3"}, {"n": "09", "id": "zx2fN-2mXSQ", "dur": "0:49", "topic": "心流與複利曲線的拐點", "ch": [["6.1", "一萬小時的定律？不，是「心流」的享受"], ["8.1", "拒絕「就這樣了」：開啟人生的自動練功模式"]], "try": "讓挑戰剛好配合你的技能，享受比對「腦中畫面」與「實際成果」的過程", "tryRef": "第 6 章 6.1"}, {"n": "10", "id": "Wvv7_lb-HQs", "dur": "0:54", "topic": "ABC 邏輯框架與認知重評", "ch": [["7.1", "關閉內心小劇場：別讓意識「離家出走」"], ["7.2", "劃清控制邊界：向內搜尋，而非向外索求"], ["13.2", "邏輯修正機制：改變 B，就能改變 C"]], "try": "「我該如何調整自己來面對這局？」先確認是不是匯款延遲，再客觀評估績效", "tryRef": "第 7 章 7.2"}, {"n": "11", "id": "e6UtUxOSBH4", "dur": "0:47", "topic": "空間經濟學與視覺皮質的競爭", "ch": [["10.2", "居家能量場：比風水更科學的「資產活化術」"], ["18.2", "能量場的真相：死物與活人的戰爭"]], "try": "承認當時買錯了，或是緣分盡了，然後把它請出去", "tryRef": "第 10 章 10.2"}, {"n": "12", "id": "-TsgSSsdO2w", "dur": "0:46", "topic": "你需要的是「車」還是「移動」", "ch": [["10.3", "財務斷捨離：開源節流的底層邏輯"], ["11.3", "邏輯辯證實戰：你需要的是「車」還是「移動」？"], ["22.2", "計程車悖論：免費的，往往最貴"]], "try": "如果一個月只出遊兩次，租車比買車划算；上下班騎機車也不受影響", "tryRef": "第 11 章 11.3"}, {"n": "13", "id": "yMIA8hzpE5E", "dur": "0:54", "topic": "閱讀與寫作：只有下載，沒有安裝", "ch": [["14.2", "寫作：邏輯的煉金術與被動收入"], ["14.3", "知識複利：永無止境的成長迴圈"]], "try": "剔除錯的舊觀念、導入書中的好方法、用寫作與實踐讓它成為本能", "tryRef": "第 14 章 14.3"}, {"n": "14", "id": "aSB4LmAPkTY", "dur": "0:51", "topic": "猴子管理與人際同心圓", "ch": [["5.4", "內在圓滿：畫出你的「能量同心圓」"], ["16.1", "助人的陷阱：你是在幫他，還是在剝奪他？"], ["17.3", "能量分配法則：人際關係的「同心圓」"]], "try": "除非對方問「如果是你會怎麼辦」，否則問他：那你自己打算怎麼辦？", "tryRef": "第 16 章 16.1"}, {"n": "15", "id": "u7OxZpvL4-8", "dur": "0:48", "topic": "沉沒成本與批量處理", "ch": [["29.3", "懸崖勒馬的智慧：最好的止損，是承認錯誤"]], "try": "坦然接受：承認我錯了 → 價值分析：撐下去會損失更多嗎？→ 果斷調整", "tryRef": "第 29 章 29.3"}, {"n": "16", "id": "PrLNuv8zBVc", "dur": "0:48", "topic": "不做清單與快思慢想", "ch": [["41.1", "大腦運作機制：關閉那些「無限迴圈」"], ["41.2", "內控機制：學會下達「取消指令」"], ["41.3", "高效能實踐：雙軌清單策略"]], "try": "不要再討好某人、不要專注於匱乏、不要糾結於過去", "tryRef": "第 41 章 41.2"}];
+const PLAYLIST = "PLxRxGtanmFY9g2L6O5E9KlAGi3Wysekl0";
+(function () {
+  var CODE = 'fuli', KEY = 'reader_seen_' + CODE, seen = {}, store = true, list = document.getElementById('list');
+  try { seen = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) { store = false; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function track(n) { try { if (window.clarity) clarity('event', n); } catch (e) {} }
+  if (PLAYLIST) { var pa = document.getElementById('playall'); pa.href = 'https://www.youtube.com/playlist?list=' + PLAYLIST; pa.hidden = false; }
+
+  /* 「第一部：底層重塑——大腦…」「第 1 章　心財同源：富足…」都拆成 編號／名稱／說明 */
+  function split(p) {
+    var m = p.match(/^(第[^：　]+?[部章])[：　\s]*(.*)$/), no = m ? m[1] : '', r = m ? m[2] : p, i = r.search(/——|：/);
+    return { no: no, nm: i < 0 ? r : r.slice(0, i), need: i < 0 ? '' : r.slice(i).replace(/^(——|：)/, '') };
+  }
+  /* 帶著播放清單開：看完會接下一支，不會跳去別人的影片 */
+  function yt(v) { return 'https://www.youtube.com/watch?v=' + v.id + (PLAYLIST ? '&list=' + PLAYLIST : ''); }
+  function row(v) {
+    var secs = (v.ch || []).map(function (c) { return '<p class="sec"><b>' + esc(c[0]) + '</b>' + esc(c[1]) + '</p>'; }).join('');
+    var sub = v.chapter || (v.ch && v.ch.length ? v.ch[0][0] + ' ' + v.ch[0][1] : '');
+    if (!v.chapter) secs = (v.ch || []).length > 1 ? secs : '';
+    return '<li class="ep" id="v' + v.n + '" data-n="' + v.n + '"><span class="dot" aria-hidden="true">' + Number(v.n) + '</span>' +
+      '<div class="txt"><h3><a href="' + esc(yt(v)) + '" target="_blank" rel="noopener" aria-label="第 ' + Number(v.n) + ' 支：' + esc(v.topic) + '（在 YouTube 開啟）">' + esc(v.topic) + '</a></h3><p>' + esc(sub) + '</p><span class="last">上次看到這裡</span></div>' +
+      '<div class="player"><img src="' + esc(v.id ? 'https://i.ytimg.com/vi/' + v.id + '/hq1.jpg' : v.thumb) + '" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">' + v.dur + '</span></div>' +
+      '<div class="more">' + secs + (v.try ? '<p class="try"><b>看完試試看</b>' + esc(v.try) + (v.tryRef && (v.ch || []).length !== 1 ? '<span>（' + esc(v.tryRef) + '）</span>' : '') + '</p>' : '') + '</div>' +
+      '<label class="seen" hidden><input type="checkbox">看過了</label></li>';
+  }
+  var parts = [], by = {};
+  VIDEOS.forEach(function (v) {
+    by[v.n] = v; var l = parts[parts.length - 1];
+    if (!l || l.p !== (v.part || '')) parts.push(l = { p: v.part || '', items: [] });
+    l.items.push(v);
+  });
+  list.innerHTML = parts.map(function (p, i) {
+    var rows = p.items.map(row).join('');
+    var nums = '<div class="nums">' + p.items.map(function (v) { return '<a href="#v' + v.n + '" data-n="' + v.n + '">' + v.n + '</a>'; }).join('') + '</div>';
+    var s = p.p ? split(p.p) : { no: '', nm: '全部影片', need: '' };
+    if (!p.p) rows = '<li>' + nums + '</li>' + rows;          /* 沒有分章的書：展開後號碼也留著 */
+    return '<div class="unit"><details id="p' + (i + 1) + '"' + (i ? '' : ' open') + '><summary><span class="no">' + esc(s.no) + '</span><span class="nm">' + esc(s.nm) +
+      '</span><span class="ct"></span>' + (s.need ? '<span class="need">' + esc(s.need) + '</span>' : '') + '</summary><ol class="line">' + rows + '</ol></details>' + nums + '</div>';
+  }).join('');
+
+  /* 進度存在讀者自己的瀏覽器：seen = {"07":1,…,"last":"07"} */
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} draw(); }
+  function nextOne() {
+    var ns = VIDEOS.map(function (v) { return v.n; }), i = ns.indexOf(seen.last) + 1;
+    return ns.slice(i).concat(ns.slice(0, i)).filter(function (n) { return !seen[n]; })[0];
+  }
+  function draw() {
+    var n = 0, nx = nextOne();
+    list.querySelectorAll('.ep').forEach(function (li) {
+      var d = !!seen[li.dataset.n]; if (d) n++;
+      li.classList.toggle('done', d); li.classList.toggle('is-last', d && seen.last === li.dataset.n);
+      li.querySelector('.seen input').checked = d;
+    });
+    list.querySelectorAll('.nums a').forEach(function (a) {
+      var d = !!seen[a.dataset.n]; a.classList.toggle('done', d);
+      a.setAttribute('aria-label', '第 ' + Number(a.dataset.n) + ' 支：' + by[a.dataset.n].topic + (d ? '（看過了）' : ''));
+    });
+    list.querySelectorAll('details').forEach(function (u) {
+      var a = u.querySelectorAll('.ep').length, d = u.querySelectorAll('.done').length;
+      u.querySelector('.ct').textContent = d ? '看過 ' + d + '／' + a + ' 支' : a + ' 支';
+    });
+    var p = document.getElementById('prog'); p.hidden = !store;
+    p.querySelector('b').style.width = 100 * n / VIDEOS.length + '%';
+    p.querySelector('span').textContent = '共 ' + VIDEOS.length + ' 支，看過 ' + n + ' 支';
+    var b = document.getElementById('next');
+    b.href = '#v' + (nx || '01'); b.textContent = !n ? '從第 1 支開始看' : nx ? '接著看第 ' + Number(nx) + ' 支' : '再從第 1 支看一次';
+  }
+  if (store) list.querySelectorAll('.ep').forEach(function (li) {
+    var l = li.querySelector('.seen'); l.hidden = false;
+    l.querySelector('input').addEventListener('change', function (e) {
+      if (e.target.checked) seen[li.dataset.n] = 1; else delete seen[li.dataset.n];
+      save();
+    });
+  });
+  draw();
+  /* 再回來時，直接打開上次看到的那一部 */
+  var lastEp = seen.last && document.getElementById('v' + seen.last), lastU = lastEp && lastEp.closest('details');
+  if (lastU) list.querySelectorAll('details').forEach(function (u) { u.open = u === lastU; });
+
+  /* 展開時換成高畫質的同一格；拿不到就維持原圖 */
+  function expand(li) {
+    if (li.classList.contains('open')) return;
+    li.classList.add('open'); var v = by[li.dataset.n]; if (!v.id) return;
+    var big = new Image(); big.onload = function () { if (big.naturalWidth > 480) li.querySelector('.player img').src = big.src; };
+    big.src = 'https://i.ytimg.com/vi/' + v.id + '/maxres1.jpg';
+  }
+  /* 書裡的連結是 #v01～：打開那一部、展開那一支，讓讀者一進來就看到大畫面 */
+  function show(hash) {
+    var t = /^#(v\d{2}|p\d+)$/.test(hash) && document.getElementById(hash.slice(1)); if (!t) return;
+    var u = t.closest('details'); if (u) u.open = true;
+    if (t.classList.contains('ep')) expand(t);
+    t.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', function () { show(location.hash); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    if (a.dataset.track) track(a.dataset.track);
+    if (a.getAttribute('href') === location.hash) show(location.hash);   /* 同一個錨點再點一次也要會動 */
+  });
+  show(location.hash);
+
+  list.addEventListener('click', function (e) {
+    var a = e.target.closest('h3 a'); if (!a) return;
+    var li = a.closest('.ep'), n = li.dataset.n;
+    expand(li); if (store) { seen[n] = 1; seen.last = n; save(); }        /* 不擋連結：記不起來也照樣開 YouTube */
+    track(CODE + '-video-' + n);
+  });
+})();
+</script>
+
+<script>
+/* ──────────────────────────────────────────────────────────────
+   圖片 CDN 退路：jsDelivr 掛掉時自動改用同 repo 的本地 assets/
+   （與其他頁同一份；這頁只有書封走 jsDelivr）
+   ────────────────────────────────────────────────────────────── */
+(function () {
+  var CDN = 'https://cdn.jsdelivr.net/gh/whitebear-jerry/life-os-mvp@bde4822c6ee13873796907af7cd5da65e12469f5/assets/';
+  function toLocal(u) {
+    if (!u) return null;
+    var i = u.indexOf(CDN);
+    return i === -1 ? null : 'assets/' + u.slice(i + CDN.length);
+  }
+  function guard(img) {
+    if (!img || img.dataset.cdnFb) return;
+    img.dataset.cdnFb = '1';
+    img.addEventListener('error', function () {
+      var l = toLocal(img.src);
+      if (l) img.src = l;                 // 換本地路徑後不再重試，避免無限迴圈
+    });
+    if (img.complete && img.naturalWidth === 0) {
+      var l = toLocal(img.src);
+      if (l) img.src = l;
+    }
+  }
+  [].forEach.call(document.images, guard);
+  if (window.MutationObserver) {
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          if (!n || n.nodeType !== 1) return;
+          if (n.tagName === 'IMG') guard(n);
+          else if (n.querySelectorAll) [].forEach.call(n.querySelectorAll('img'), guard);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.__cdnBgFallback = function (el, url) {
+    var probe = new Image();
+    probe.onerror = function () {
+      var l = toLocal(url);
+      if (l) el.style.backgroundImage = "url('" + l + "')";
+    };
+    probe.src = url;
+  };
+})();
+</script>
+</body>
+</html>
