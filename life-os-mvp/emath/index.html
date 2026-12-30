@@ -24,7 +24,7 @@ try{var p=new URLSearchParams(location.search);if(p.get('noclarity')==='1')local
 <style>
 :root{--ink:#182b43;--soft:#4b6078;--blue:#185f9b;--gold:#a85314;--helmet:#f7bc3d;--green:#087858;--line:#c9d8e6;--paper:#f3f7fb;--night:#10294a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:58px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,h3,h4,p,ol,ul{margin:0;padding:0}
 ol,ul{list-style:none}
@@ -52,7 +52,7 @@ header p{color:#d3e3f3;font-size:17px;max-width:30em}
 
 section{padding:44px 0 4px}
 h3{font-size:26px;line-height:1.35;font-weight:800}
-.subject,.calc{scroll-margin-top:0}
+.subject,.calc{scroll-margin-top:-16px}
 .subj{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-size:34px;line-height:1.3;font-weight:800;padding-top:40px}
 .subj small{font-size:16px;font-weight:600;color:var(--blue)}
 .subj+section{padding-top:22px}
@@ -62,6 +62,13 @@ h3{font-size:26px;line-height:1.35;font-weight:800}
 .pick b{display:block;font-size:21px;line-height:1.4}
 .pick span{font-size:15px}
 .pick a:hover{filter:brightness(1.06)}
+/* 往下滑以後固定在最上面：工數、微積分互相切換 */
+.sw{position:fixed;z-index:5;top:0;left:0;right:0;background:var(--night);box-shadow:0 2px 10px rgba(16,41,74,.28);transform:translateY(-110%);visibility:hidden;transition:transform .18s,visibility .18s}
+.sw.on{transform:none;visibility:visible}
+.sw div{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:0 auto;padding:7px 20px}
+.sw a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:2px solid rgba(211,227,243,.45);color:#fff;font-weight:700;font-size:17px;line-height:1;text-decoration:none}
+.sw a[aria-current]{background:var(--helmet);border-color:var(--helmet);color:#182b43}
+.sw .p2[aria-current]{background:#fbe3c8;border-color:#fbe3c8;color:#6b2f0c}
 .calc .dot{font-size:13px;letter-spacing:-.02em}
 .calc{--blue:#8a3f12;--line:#e6cdb2;--soft:#665343;--tint:#fdf0e0;background:#fcefdf;margin-top:52px;padding-bottom:44px}
 .lead{color:var(--soft);margin:6px 0 18px;max-width:38em;text-wrap:balance}
@@ -76,7 +83,7 @@ h3{font-size:26px;line-height:1.35;font-weight:800}
 .go[href]{color:var(--blue)}
 .go small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 
-.find{border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.find{border-bottom:1px solid var(--line);scroll-margin-top:14px}
 .find[open]{border-bottom:0}
 .find summary{grid-template-columns:1fr auto;gap:0 14px;align-items:center;padding:0 0 16px;border-radius:10px}
 .find[open] summary{padding-bottom:4px}
@@ -171,7 +178,7 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   .find h3 span{display:block}
   .prog{gap:12px}.prog i{flex-basis:92px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw{transition:none}}
 </style>
 </head>
 <body>
@@ -184,12 +191,13 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   </div>
   <img src="assets/bear.webp" width="340" height="401" alt="戴安全帽的白熊老師">
 </div></header>
+<nav class="sw" id="sw" aria-label="切換科目"><div><a class="p1" href="#emath">工程數學</a><a class="p2" href="#calculus">微積分</a></div></nav>
 
 <main>
 <div class="wrap subject" id="emath" data-subject>
 <h2 class="subj">工程數學<small>74 集，每週日晚上 8:00</small></h2>
 <section aria-labelledby="s1">
-  <details class="find" id="find" open>
+  <details class="find" id="find">
   <summary><h3 id="s1"><span>有一題不會？</span><span>照題目的樣子找</span></h3><span class="tg" aria-hidden="true"><span class="o">收起</span><span class="c">展開</span></span></summary>
   <p class="lead">先看題目長得像哪一種，再點對應的那一集。</p>
   <ul class="stuck"><li data-at="2026-12-14T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw"><span class="q"><span class="m"><i>y</i>′ = −4<i>x</i><i>y</i><sup>2</sup></span></span><span class="why">x 和 y 可以分到等號兩邊</span><a class="go">EP01 分離變數<small class="when"></small></a></li>
@@ -206,14 +214,14 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   <h3 id="s2">從頭學，照單元看</h3>
   <p class="lead">學校教的順序不一樣沒關係，每個單元都寫了先要會什麼。</p>
   <div class="prog" hidden><i><b></b></i><span></span></div>
-  <details class="unit" id="unit1" open><summary><span class="no">第一單元</span><span class="nm">一階微分方程</span><span class="ct" data-n="7">7 集，還沒上架</span><span class="need">先要會：大一微積分的微分和積分</span></summary><ol class="line"><li class="ep has" data-ep="1" data-no="EP01" data-at="2026-12-14T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw"><span class="dot">1</span><div class="txt"><h4><a>分離變數</a></h4><span class="when"></span></div><img src="assets/ep01.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>把 x 和 y 分到等號兩邊，各自積分。</p><div class="row"><a class="dl" href="handouts/ep01.pdf" download="EP01_分離變數_講義.pdf" data-dl="ep01">下載講義<small><span>PDF，</span>8 頁<span>，0.6 MB</span></small></a><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
+  <details class="unit" id="unit1"><summary><span class="no">第一單元</span><span class="nm">一階微分方程</span><span class="ct" data-n="7">7 集，還沒上架</span><span class="need">先要會：大一微積分的微分和積分</span></summary><ol class="line"><li class="ep has" data-ep="1" data-no="EP01" data-at="2026-12-14T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=Cnzb4PWiYf0&amp;list=PLVGKOKGDpJUw"><span class="dot">1</span><div class="txt"><h4><a>分離變數</a></h4><span class="when"></span></div><img src="assets/ep01.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>把 x 和 y 分到等號兩邊，各自積分。</p><div class="row"><a class="dl" href="handouts/ep01.pdf" download="EP01_分離變數_講義.pdf" data-dl="ep01">下載講義<small><span>PDF，</span>8 頁<span>，0.6 MB</span></small></a><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="2" data-no="EP02" data-at="2026-12-17T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=YdPYEoEjXIM&amp;list=PLVGKOKGDpJUw"><span class="dot">2</span><div class="txt"><h4><a>齊次型與變數代換</a></h4><span class="when"></span></div><img src="assets/ep02.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>x 和 y 黏在一起，就換一個變數 <span class="m"><i>v</i> = <i>y</i>/<i>x</i></span>。</p><div class="row"><a class="dl" href="handouts/ep02.pdf" download="EP02_齊次型與變數代換_講義.pdf" data-dl="ep02">下載講義<small><span>PDF，</span>8 頁<span>，0.5 MB</span></small></a><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="3" data-no="EP03" data-at="2026-12-20T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=e1gEMKqhMns&amp;list=PLVGKOKGDpJUw"><span class="dot">3</span><div class="txt"><h4><a>正合微分方程</a></h4><span class="when"></span></div><img src="assets/ep03.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>交叉微分兩邊相等，就能拼回原本的函數。</p><div class="row"><a class="dl" href="handouts/ep03.pdf" download="EP03_正合微分方程_講義.pdf" data-dl="ep03">下載講義<small><span>PDF，</span>8 頁<span>，0.6 MB</span></small></a><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="4" data-no="EP04" data-at="2026-12-23T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=6r0LpAWs_o8&amp;list=PLVGKOKGDpJUw"><span class="dot">4</span><div class="txt"><h4><a>一階線性與積分因子</a></h4><span class="when"></span></div><img src="assets/ep04.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>乘上一個函數，左邊就變成一個乘積的微分。</p><div class="row"><a class="dl" href="handouts/ep04.pdf" download="EP04_一階線性與積分因子_講義.pdf" data-dl="ep04">下載講義<small><span>PDF，</span>7 頁<span>，0.6 MB</span></small></a><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="5" data-no="EP05" data-at="2026-12-27T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=ofBJE5aSUA0&amp;list=PLVGKOKGDpJUw"><span class="dot">5</span><div class="txt"><h4><a>白努利方程</a></h4><span class="when"></span></div><img src="assets/ep05.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>右邊多了 <span class="m"><i>y</i><sup><i>n</i></sup></span>，換成 u 就變回一階線性。</p><div class="row"><a class="dl" href="handouts/ep05.pdf" download="EP05_白努利方程_講義.pdf" data-dl="ep05">下載講義<small><span>PDF，</span>8 頁<span>，0.5 MB</span></small></a><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="6" data-no="EP06" data-at="2027-01-03T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=rH7iTBFgafs&amp;list=PLVGKOKGDpJUw"><span class="dot">6</span><div class="txt"><h4><a>一階總地圖</a></h4><span class="when"></span></div><img src="assets/ep06.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>拿到題目先問四個問題，就知道走哪條路。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="7" data-no="EP07" data-at="2027-01-10T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=3n-7E13g0Zk&amp;list=PLVGKOKGDpJUw"><span class="dot">7</span><div class="txt"><h4><a>一階應用</a></h4><span class="when"></span></div><img src="assets/ep07.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>咖啡多久會涼？把一段話寫成方程式。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li></ol></details>
-<details class="unit" id="unit2" open><summary><span class="no">第二單元</span><span class="nm">二階微分方程</span><span class="ct" data-n="11">11 集，還沒上架</span><span class="need">先要會：一階微分方程</span></summary><ol class="line"><li class="ep has" data-ep="8" data-no="EP08" data-at="2027-01-17T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=efa150rGfro&amp;list=PLVGKOKGDpJUw"><span class="dot">8</span><div class="txt"><h4><a>為什麼有兩個常數</a></h4><span class="when"></span></div><img src="assets/ep08.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>微分兩次，解裡就有兩個還沒決定的數。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
+<details class="unit" id="unit2"><summary><span class="no">第二單元</span><span class="nm">二階微分方程</span><span class="ct" data-n="11">11 集，還沒上架</span><span class="need">先要會：一階微分方程</span></summary><ol class="line"><li class="ep has" data-ep="8" data-no="EP08" data-at="2027-01-17T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=efa150rGfro&amp;list=PLVGKOKGDpJUw"><span class="dot">8</span><div class="txt"><h4><a>為什麼有兩個常數</a></h4><span class="when"></span></div><img src="assets/ep08.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>微分兩次，解裡就有兩個還沒決定的數。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="9" data-no="EP09" data-at="2027-01-24T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=twyRJNmv8gc&amp;list=PLVGKOKGDpJUw"><span class="dot">9</span><div class="txt"><h4><a>兩個不同實根</a></h4><span class="when"></span></div><img src="assets/ep09.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>猜 <span class="m"><i>y</i> = <i>e</i><sup><i>r</i><i>x</i></sup></span>，微分方程變成一元二次方程式。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="10" data-no="EP10" data-at="2027-01-31T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=0xw5rSL1Hnk&amp;list=PLVGKOKGDpJUw"><span class="dot">10</span><div class="txt"><h4><a>重根</a></h4><span class="when"></span></div><img src="assets/ep10.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>只找到一個解時，為什麼要多乘一個 x。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="11" data-no="EP11" data-at="2027-02-07T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=jWLGqrrNhks&amp;list=PLVGKOKGDpJUw"><span class="dot">11</span><div class="txt"><h4><a>補底子：複數與歐拉公式</a></h4><span class="when"></span></div><img src="assets/ep11.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p><span class="m"><i>e</i><sup><i>i</i><i>x</i></sup></span> 為什麼會變成 cos 和 sin。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
@@ -224,7 +232,7 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
 <li class="ep has" data-ep="16" data-no="EP16" data-at="2027-03-14T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=c16pzvMNozM&amp;list=PLVGKOKGDpJUw"><span class="dot">16</span><div class="txt"><h4><a>尤拉－柯西方程</a></h4><span class="when"></span></div><img src="assets/ep16.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>係數是 <span class="m"><i>x</i><sup>2</sup></span> 和 x 的時候，改猜 <span class="m"><i>y</i> = <i>x</i><sup><i>m</i></sup></span>。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="17" data-no="EP17" data-at="2027-03-21T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=d-f9SnDB2QM&amp;list=PLVGKOKGDpJUw"><span class="dot">17</span><div class="txt"><h4><a>降階法</a></h4><span class="when"></span></div><img src="assets/ep17.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>已經知道一個解，怎麼找出另一個。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="18" data-no="EP18" data-at="2027-03-28T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=TJK_m-rybBY&amp;list=PLVGKOKGDpJUw"><span class="dot">18</span><div class="txt"><h4><a>二階應用</a></h4><span class="when"></span></div><img src="assets/ep18.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>彈簧和電路，寫出來是同一種方程式。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li></ol></details>
-<details class="unit" id="unit3" open><summary><span class="no">第三單元</span><span class="nm">拉普拉斯轉換</span><span class="ct" data-n="8">8 集，還沒上架</span><span class="need">先要會：二階微分方程</span></summary><ol class="line"><li class="ep has" data-ep="19" data-no="EP19" data-at="2027-04-04T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=FexQeXrhH7o&amp;list=PLVGKOKGDpJUw"><span class="dot">19</span><div class="txt"><h4><a>補底子：瑕積分與定義</a></h4><span class="when"></span></div><img src="assets/ep19.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>積分積到無限大，是什麼意思。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
+<details class="unit" id="unit3"><summary><span class="no">第三單元</span><span class="nm">拉普拉斯轉換</span><span class="ct" data-n="8">8 集，還沒上架</span><span class="need">先要會：二階微分方程</span></summary><ol class="line"><li class="ep has" data-ep="19" data-no="EP19" data-at="2027-04-04T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=FexQeXrhH7o&amp;list=PLVGKOKGDpJUw"><span class="dot">19</span><div class="txt"><h4><a>補底子：瑕積分與定義</a></h4><span class="when"></span></div><img src="assets/ep19.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>積分積到無限大，是什麼意思。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="20" data-no="EP20" data-at="2027-04-11T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=_EoupAx7EZc&amp;list=PLVGKOKGDpJUw"><span class="dot">20</span><div class="txt"><h4><a>基本轉換表</a></h4><span class="when"></span></div><img src="assets/ep20.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>常用的轉換，一個一個算出來。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="21" data-no="EP21" data-at="2027-04-18T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=NbAnesMJruo&amp;list=PLVGKOKGDpJUw"><span class="dot">21</span><div class="txt"><h4><a>平移定理</a></h4><span class="when"></span></div><img src="assets/ep21.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>乘上 <span class="m"><i>e</i><sup><i>a</i><i>t</i></sup></span>，轉換後只是往旁邊移。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="22" data-no="EP22" data-at="2027-04-25T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=bwsfR9DvmdQ&amp;list=PLVGKOKGDpJUw"><span class="dot">22</span><div class="txt"><h4><a>部分分式與反轉換</a></h4><span class="when"></span></div><img src="assets/ep22.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>把分式拆小，再查表轉回來。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
@@ -232,7 +240,7 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
 <li class="ep has" data-ep="24" data-no="EP24" data-at="2027-05-09T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=PGMCMgWlshY&amp;list=PLVGKOKGDpJUw"><span class="dot">24</span><div class="txt"><h4><a>階梯函數</a></h4><span class="when"></span></div><img src="assets/ep24.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>開關打開的那一刻，怎麼寫成算式。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="25" data-no="EP25" data-at="2027-05-16T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=dv8Bet1fly8&amp;list=PLVGKOKGDpJUw"><span class="dot">25</span><div class="txt"><h4><a>脈衝函數</a></h4><span class="when"></span></div><img src="assets/ep25.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>鎚子敲一下，怎麼寫成算式。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="26" data-no="EP26" data-at="2027-05-23T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=PrtCk8JwMZI&amp;list=PLVGKOKGDpJUw"><span class="dot">26</span><div class="txt"><h4><a>摺積</a></h4><span class="when"></span></div><img src="assets/ep26.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>兩個轉換相乘，轉回來會是什麼。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li></ol></details>
-<details class="unit" id="unit4" open><summary><span class="no">第四單元</span><span class="nm">線性代數</span><span class="ct" data-n="10">10 集，還沒上架</span><span class="need">可以直接從這裡開始</span></summary><ol class="line"><li class="ep has" data-ep="27" data-no="EP27" data-at="2027-05-30T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=8RCmAQFzMfw&amp;list=PLVGKOKGDpJUw"><span class="dot">27</span><div class="txt"><h4><a>矩陣在做什麼</a></h4><span class="when"></span></div><img src="assets/ep27.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>看兩個邊跑到哪裡，就知道整張照片怎麼變。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
+<details class="unit" id="unit4"><summary><span class="no">第四單元</span><span class="nm">線性代數</span><span class="ct" data-n="10">10 集，還沒上架</span><span class="need">可以直接從這裡開始</span></summary><ol class="line"><li class="ep has" data-ep="27" data-no="EP27" data-at="2027-05-30T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=8RCmAQFzMfw&amp;list=PLVGKOKGDpJUw"><span class="dot">27</span><div class="txt"><h4><a>矩陣在做什麼</a></h4><span class="when"></span></div><img src="assets/ep27.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>看兩個邊跑到哪裡，就知道整張照片怎麼變。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="28" data-no="EP28" data-at="2027-06-06T20:00:00+08:00" data-url="https://www.youtube.com/watch?v=jUM0HOYzlQM&amp;list=PLVGKOKGDpJUw"><span class="dot">28</span><div class="txt"><h4><a>矩陣乘法</a></h4><span class="when"></span></div><img src="assets/ep28.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>兩個動作合成一個，先後順序不能換。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep"><span class="dot">29</span><div class="txt"><h4>高斯消去法</h4></div></li>
 <li class="ep"><span class="dot">30</span><div class="txt"><h4>秩，與解有幾個</h4></div></li>
@@ -286,7 +294,7 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
 <div class="calc" id="calculus" data-subject><div class="wrap">
 <h2 class="subj">微積分<small>先做 10 集，每週四晚上 8:00</small></h2>
 <section aria-labelledby="c1">
-  <details class="find" id="cfind" open>
+  <details class="find" id="cfind">
   <summary><h3 id="c1"><span>有一題不會？</span><span>照題目的樣子找</span></h3><span class="tg" aria-hidden="true"><span class="o">收起</span><span class="c">展開</span></span></summary>
   <p class="lead">先看題目長得像哪一種，再點對應的那一集。</p>
   <ul class="stuck"><li data-at="2027-01-07T20:00:00+08:00" data-url="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg"><span class="q">「用定義求微分」</span><span class="why">題目要你從頭算，不能直接背公式</span><a class="go">C01 微分是什麼<small class="when"></small></a></li>
@@ -301,14 +309,14 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   <h3 id="c2">從頭學，照順序看</h3>
   <p class="lead">一集接一集，從一瞬間的速度，一路學到積分。</p>
   <div class="prog" hidden><i><b></b></i><span></span></div>
-  <details class="unit" id="cunit1" open><summary><span class="no">C01～C07</span><span class="nm">微分</span><span class="ct" data-n="7">7 集，還沒上架</span><span class="need">先要會：國中的斜率、高中的函數</span></summary><ol class="line"><li class="ep has" data-ep="c1" data-no="C01" data-at="2027-01-07T20:00:00+08:00" data-url="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg"><span class="dot">C01</span><div class="txt"><h4><a>微分是什麼</a></h4><span class="when"></span></div><img src="assets/c01.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>從區間測速，看懂一瞬間的速度。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
+  <details class="unit" id="cunit1"><summary><span class="no">C01～C07</span><span class="nm">微分</span><span class="ct" data-n="7">7 集，還沒上架</span><span class="need">先要會：國中的斜率、高中的函數</span></summary><ol class="line"><li class="ep has" data-ep="c1" data-no="C01" data-at="2027-01-07T20:00:00+08:00" data-url="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg"><span class="dot">C01</span><div class="txt"><h4><a>微分是什麼</a></h4><span class="when"></span></div><img src="assets/c01.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>從區間測速，看懂一瞬間的速度。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="c2" data-no="C02" data-at="2027-01-14T20:00:00+08:00" data-url="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg"><span class="dot">C02</span><div class="txt"><h4><a>極限</a></h4><span class="when"></span></div><img src="assets/c02.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>0 除以 0 不一定沒答案，三招解開。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="c3" data-no="C03" data-at="2027-01-21T20:00:00+08:00" data-url="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg"><span class="dot">C03</span><div class="txt"><h4><a>乘法和除法規則</a></h4><span class="when"></span></div><img src="assets/c03.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>兩個相乘，為什麼不能各自微分。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="c4" data-no="C04" data-at="2027-01-28T20:00:00+08:00" data-url="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg"><span class="dot">C04</span><div class="txt"><h4><a>連鎖律</a></h4><span class="when"></span></div><img src="assets/c04.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>一層包一層，從外面往裡面微。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep has" data-ep="c5" data-no="C05" data-at="2027-02-04T20:00:00+08:00" data-url="https://www.youtube.com/channel/UCNBpwRpcgS5xsbdZMKr3bIg"><span class="dot">C05</span><div class="txt"><h4><a>隱函數微分</a></h4><span class="when"></span></div><img src="assets/c05.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><div class="more"><p>y 解不出來，兩邊一起微也可以。</p><div class="row"><label class="seen" hidden><input type="checkbox"> 看完了</label></div></div></li>
 <li class="ep"><span class="dot">C06</span><div class="txt"><h4>極大和極小</h4></div></li>
 <li class="ep"><span class="dot">C07</span><div class="txt"><h4>羅必達法則</h4></div></li></ol></details>
-<details class="unit" id="cunit2" open><summary><span class="no">C08～C10</span><span class="nm">積分</span><span class="ct" data-n="3">3 集，還沒上架</span><span class="need">先要會：上面的微分</span></summary><ol class="line"><li class="ep"><span class="dot">C08</span><div class="txt"><h4>積分和微積分基本定理</h4></div></li>
+<details class="unit" id="cunit2"><summary><span class="no">C08～C10</span><span class="nm">積分</span><span class="ct" data-n="3">3 集，還沒上架</span><span class="need">先要會：上面的微分</span></summary><ol class="line"><li class="ep"><span class="dot">C08</span><div class="txt"><h4>積分和微積分基本定理</h4></div></li>
 <li class="ep"><span class="dot">C09</span><div class="txt"><h4>變數變換</h4></div></li>
 <li class="ep"><span class="dot">C10</span><div class="txt"><h4>分部積分</h4></div></li></ol></details>
 </section>
@@ -351,10 +359,10 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   draw();
   /* 有人下載講義，記一筆（統計沒載入就略過，不影響下載） */
   document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',function(){try{if(window.clarity)clarity('event','handout-'+a.dataset.dl)}catch(e){}})});
-  /* 開闔：自己關過、打開過的，下次還是那樣 */
+  /* 開闔：每次打開網頁都是收起來的；看完影片按上一頁回來，剛才打開的還在 */
   var FK='emath_fold', fold={};
-  try{fold=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
-  function keep(d,v){fold[d.id]=v?1:0; try{localStorage.setItem(FK,JSON.stringify(fold))}catch(e){}}
+  try{localStorage.removeItem(FK); fold=JSON.parse(sessionStorage.getItem(FK)||'{}')||{}}catch(e){}
+  function keep(d,v){fold[d.id]=v?1:0; try{sessionStorage.setItem(FK,JSON.stringify(fold))}catch(e){}}
   document.querySelectorAll('details').forEach(function(d){
     if(d.id in fold)d.open=!!fold[d.id];
     d.querySelector('summary').addEventListener('click',function(){keep(d,!d.open)});
@@ -362,12 +370,21 @@ footer.wrap{margin-top:40px;padding-top:24px;padding-bottom:40px;border-top:1px 
   document.querySelectorAll('.find').forEach(function(find){
     find.querySelector('.fold').addEventListener('click',function(){
       find.open=false; keep(find,false);
-      if(find.getBoundingClientRect().top<0)find.scrollIntoView({block:'start',behavior:'instant'});
+      if(find.getBoundingClientRect().top<58)find.scrollIntoView({block:'start',behavior:'instant'});
       find.querySelector('summary').focus({preventScroll:true});
     });
   });
+  /* 切換列：最上面兩個大按鈕滑出畫面才出現，亮的那一個是現在看的科目 */
+  var sw=document.getElementById('sw'), pick=document.querySelector('.pick'), calc=document.getElementById('calculus'), tabs=sw.querySelectorAll('a');
+  function spy(){
+    sw.classList.toggle('on',pick.getBoundingClientRect().bottom<0);
+    var c=calc.getBoundingClientRect().top<innerHeight/2;
+    tabs[c?1:0].setAttribute('aria-current','true'); tabs[c?0:1].removeAttribute('aria-current');
+  }
+  addEventListener('scroll',spy,{passive:true}); addEventListener('resize',spy);
   /* 從微積分影片點進來的網址有 #calculus：開闔狀態還原後再對準一次 */
   if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t)t.scrollIntoView({block:'start',behavior:'instant'})}
+  spy();
 })();
 </script>
 </body>
